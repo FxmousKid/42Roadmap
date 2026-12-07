@@ -1,0 +1,13 @@
+# Allowlist: the image needs requirements.txt, server/, web/ and the top-level data/*.json files only.
+# Everything else stays out of the build context.
+*
+!requirements.txt
+!server/
+!web/
+!data/*.json
+
+# Never in the image, even inside the allowed folders.
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+web/js/*.test.js

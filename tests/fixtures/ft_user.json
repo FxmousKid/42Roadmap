@@ -1,0 +1,798 @@
+{
+  "id": 900042,
+  "email": "dev-student@example.invalid",
+  "login": "dev-student",
+  "first_name": "Dev",
+  "last_name": "Student",
+  "usual_full_name": "Dev Student",
+  "displayname": "Dev Student",
+  "phone": "hidden",
+  "image": {
+    "link": "https://cdn.example.invalid/users/dev-student.jpg"
+  },
+  "staff?": false,
+  "pool_month": "july",
+  "pool_year": "2024",
+  "alumni?": false,
+  "active?": true,
+  "campus": [
+    {
+      "id": 1,
+      "name": "Paris",
+      "time_zone": "Europe/Paris",
+      "country": "France"
+    }
+  ],
+  "campus_users": [
+    {
+      "id": 5500001,
+      "user_id": 900042,
+      "campus_id": 1,
+      "is_primary": true
+    }
+  ],
+  "cursus_users": [
+    {
+      "grade": null,
+      "level": 3.12,
+      "skills": [],
+      "blackholed_at": null,
+      "id": 6600001,
+      "begin_at": "2024-07-01T07:42:00.000Z",
+      "end_at": "2024-07-26T15:42:00.000Z",
+      "cursus_id": 9,
+      "has_coalition": false,
+      "cursus": {
+        "id": 9,
+        "name": "C Piscine",
+        "slug": "c-piscine",
+        "kind": "piscine"
+      }
+    },
+    {
+      "grade": "Learner",
+      "level": 9.4,
+      "skills": [],
+      "blackholed_at": null,
+      "id": 6600002,
+      "begin_at": "2024-11-04T08:42:00.000Z",
+      "end_at": null,
+      "cursus_id": 21,
+      "has_coalition": true,
+      "cursus": {
+        "id": 21,
+        "name": "42cursus",
+        "slug": "42cursus",
+        "kind": "main"
+      }
+    }
+  ],
+  "projects_users": [
+    {
+      "id": 7700000,
+      "occurrence": 0,
+      "final_mark": 115,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800000,
+      "project": {
+        "id": 1314,
+        "name": "Libft",
+        "slug": "42cursus-libft",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-01-17T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-01-17T10:00:00.000Z"
+    },
+    {
+      "id": 7700001,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800001,
+      "project": {
+        "id": 1316,
+        "name": "ft_printf",
+        "slug": "42cursus-ft_printf",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-02-03T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-02-03T10:00:00.000Z"
+    },
+    {
+      "id": 7700002,
+      "occurrence": 0,
+      "final_mark": 112,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800002,
+      "project": {
+        "id": 1327,
+        "name": "get_next_line",
+        "slug": "42cursus-get_next_line",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-02-14T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-02-14T10:00:00.000Z"
+    },
+    {
+      "id": 7700003,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800003,
+      "project": {
+        "id": 1994,
+        "name": "Born2beroot",
+        "slug": "born2beroot",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-03-01T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-03-01T10:00:00.000Z"
+    },
+    {
+      "id": 7700004,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800004,
+      "project": {
+        "id": 1320,
+        "name": "Exam Rank 02",
+        "slug": "exam-rank-02",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-03-20T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-03-20T10:00:00.000Z"
+    },
+    {
+      "id": 7700005,
+      "occurrence": 0,
+      "final_mark": 84,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800005,
+      "project": {
+        "id": 1471,
+        "name": "push_swap",
+        "slug": "42cursus-push_swap",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-04-11T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-04-11T10:00:00.000Z"
+    },
+    {
+      "id": 7700006,
+      "occurrence": 0,
+      "final_mark": 125,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800006,
+      "project": {
+        "id": 2005,
+        "name": "minitalk",
+        "slug": "minitalk",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-05-02T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-05-02T10:00:00.000Z"
+    },
+    {
+      "id": 7700007,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800007,
+      "project": {
+        "id": 2009,
+        "name": "so_long",
+        "slug": "so_long",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-05-23T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-05-23T10:00:00.000Z"
+    },
+    {
+      "id": 7700008,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800008,
+      "project": {
+        "id": 1334,
+        "name": "Philosophers",
+        "slug": "42cursus-philosophers",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-07-04T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-07-04T10:00:00.000Z"
+    },
+    {
+      "id": 7700009,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800009,
+      "project": {
+        "id": 1321,
+        "name": "Exam Rank 03",
+        "slug": "exam-rank-03",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-07-15T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-07-15T10:00:00.000Z"
+    },
+    {
+      "id": 7700010,
+      "occurrence": 0,
+      "final_mark": 98,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800010,
+      "project": {
+        "id": 1331,
+        "name": "minishell",
+        "slug": "42cursus-minishell",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-09-12T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-09-12T10:00:00.000Z"
+    },
+    {
+      "id": 7700011,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800011,
+      "project": {
+        "id": 2007,
+        "name": "NetPractice",
+        "slug": "netpractice",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-10-03T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-10-03T10:00:00.000Z"
+    },
+    {
+      "id": 7700012,
+      "occurrence": 0,
+      "final_mark": 110,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800012,
+      "project": {
+        "id": 1326,
+        "name": "cub3d",
+        "slug": "cub3d",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2025-11-21T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2025-11-21T10:00:00.000Z"
+    },
+    {
+      "id": 7700013,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800013,
+      "project": {
+        "id": 1322,
+        "name": "Exam Rank 04",
+        "slug": "exam-rank-04",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-01-09T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-01-09T10:00:00.000Z"
+    },
+    {
+      "id": 7700014,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800014,
+      "project": {
+        "id": 1338,
+        "name": "CPP Module 00",
+        "slug": "cpp-module-00",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-01-23T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-01-23T10:00:00.000Z"
+    },
+    {
+      "id": 7700015,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800015,
+      "project": {
+        "id": 1339,
+        "name": "CPP Module 01",
+        "slug": "cpp-module-01",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-01-30T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-01-30T10:00:00.000Z"
+    },
+    {
+      "id": 7700016,
+      "occurrence": 0,
+      "final_mark": 80,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800016,
+      "project": {
+        "id": 1340,
+        "name": "CPP Module 02",
+        "slug": "cpp-module-02",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-02-06T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-02-06T10:00:00.000Z"
+    },
+    {
+      "id": 7700017,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800017,
+      "project": {
+        "id": 1341,
+        "name": "CPP Module 03",
+        "slug": "cpp-module-03",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-02-13T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-02-13T10:00:00.000Z"
+    },
+    {
+      "id": 7700018,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800018,
+      "project": {
+        "id": 1342,
+        "name": "CPP Module 04",
+        "slug": "cpp-module-04",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-02-27T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-02-27T10:00:00.000Z"
+    },
+    {
+      "id": 7700019,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800019,
+      "project": {
+        "id": 2623,
+        "name": "42 Collaborative Resume",
+        "slug": "42_collaborative_resume",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-03-27T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-03-27T10:00:00.000Z"
+    },
+    {
+      "id": 7700020,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800020,
+      "project": {
+        "id": 1479,
+        "name": "ft_ls",
+        "slug": "42cursus-ft_ls",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-04-17T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-04-17T10:00:00.000Z"
+    },
+    {
+      "id": 7700021,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800021,
+      "project": {
+        "id": 1343,
+        "name": "CPP Module 05",
+        "slug": "cpp-module-05",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-05-08T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-05-08T10:00:00.000Z"
+    },
+    {
+      "id": 7700022,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800022,
+      "project": {
+        "id": 1344,
+        "name": "CPP Module 06",
+        "slug": "cpp-module-06",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-05-15T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-05-15T10:00:00.000Z"
+    },
+    {
+      "id": 7700023,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800023,
+      "project": {
+        "id": 1345,
+        "name": "CPP Module 07",
+        "slug": "cpp-module-07",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-05-22T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-05-22T10:00:00.000Z"
+    },
+    {
+      "id": 7700024,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800024,
+      "project": {
+        "id": 1346,
+        "name": "CPP Module 08",
+        "slug": "cpp-module-08",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-05-29T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-05-29T10:00:00.000Z"
+    },
+    {
+      "id": 7700025,
+      "occurrence": 0,
+      "final_mark": 104,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800025,
+      "project": {
+        "id": 1469,
+        "name": "ft_select",
+        "slug": "42cursus-ft_select",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-06-05T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-06-05T10:00:00.000Z"
+    },
+    {
+      "id": 7700026,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800026,
+      "project": {
+        "id": 2309,
+        "name": "CPP Module 09",
+        "slug": "cpp-module-09",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-06-12T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-06-12T10:00:00.000Z"
+    },
+    {
+      "id": 7700027,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800027,
+      "project": {
+        "id": 1983,
+        "name": "Inception",
+        "slug": "inception",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-08-28T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-08-28T10:00:00.000Z"
+    },
+    {
+      "id": 7700028,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800028,
+      "project": {
+        "id": 1332,
+        "name": "webserv",
+        "slug": "webserv",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-10-30T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-10-30T10:00:00.000Z"
+    },
+    {
+      "id": 7700100,
+      "occurrence": 0,
+      "final_mark": null,
+      "status": "in_progress",
+      "validated?": null,
+      "current_team_id": 8800100,
+      "project": {
+        "id": 1468,
+        "name": "malloc",
+        "slug": "42cursus-malloc",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": null,
+      "marked": false,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": 7700101,
+      "occurrence": 0,
+      "final_mark": null,
+      "status": "searching_a_group",
+      "validated?": null,
+      "current_team_id": 8800101,
+      "project": {
+        "id": 1451,
+        "name": "ft_ssl_md5",
+        "slug": "42cursus-ft_ssl_md5",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": null,
+      "marked": false,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-11-20T09:00:00.000Z"
+    },
+    {
+      "id": 7700102,
+      "occurrence": 0,
+      "final_mark": 42,
+      "status": "finished",
+      "validated?": false,
+      "current_team_id": 8800102,
+      "project": {
+        "id": 1464,
+        "name": "lem-ipc",
+        "slug": "42cursus-lem-ipc",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        21
+      ],
+      "marked_at": "2026-03-13T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2026-03-13T10:00:00.000Z"
+    },
+    {
+      "id": 7700103,
+      "occurrence": 0,
+      "final_mark": 100,
+      "status": "finished",
+      "validated?": true,
+      "current_team_id": 8800103,
+      "project": {
+        "id": 1255,
+        "name": "C Piscine Shell 00",
+        "slug": "c-piscine-shell-00",
+        "parent_id": null
+      },
+      "cursus_ids": [
+        9
+      ],
+      "marked_at": "2024-07-02T10:00:00.000Z",
+      "marked": true,
+      "retriable_at": null,
+      "created_at": "2024-11-04T09:00:00.000Z",
+      "updated_at": "2024-07-02T10:00:00.000Z"
+    }
+  ]
+}

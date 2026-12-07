@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# local SQLite databases, the deletion journal and backups
+var/
+# plans and data downloaded from the app
+42roadmap-*.json
+# local secrets (.env.example holds the variable names only)
+.env
+.env.*
+!.env.example

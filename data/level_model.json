@@ -1,0 +1,16 @@
+{
+  "_comment": "Exact 42calculator.fr level model, extracted 2026-12-06 from the live app (RSC flight data + JS bundle). earned_xp = base_xp * (mark/100) * (coalition ? 1.042 : 1). level(xp) and xp(level) are linear interpolation over the cumulative table below (level -> cumulative experience).",
+  "coalition_bonus_factor": 1.042,
+  "levels": [
+    [0, 0], [1, 462], [2, 2688], [3, 5885], [4, 11777], [5, 29217],
+    [6, 46255], [7, 63559], [8, 74340], [9, 85483], [10, 95000],
+    [11, 105630], [12, 124446], [13, 145782], [14, 169932], [15, 197316],
+    [16, 228354], [17, 263508], [18, 303366], [19, 348516], [20, 399672],
+    [21, 457632], [22, 523320], [23, 597786], [24, 682164], [25, 777756],
+    [26, 886074], [27, 1008798], [28, 1147902], [29, 1305486], [30, 1484070]
+  ],
+  "internship_base_xp": { "work-experience-i": 42000, "work-experience-ii": 63000 },
+  "notes": [
+    "42calculator stores 0 XP for Ecomesh (and some pro-experience rows); the builder uses Ecomesh's real GCC XP 19286."
+  ]
+}

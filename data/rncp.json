@@ -1,0 +1,200 @@
+{
+ "captured_at": "2026-12-07",
+ "source": "gcc.42.fr",
+ "order": [
+  "37",
+  "44",
+  "14",
+  "24"
+ ],
+ "titles": {
+  "37": {
+   "id": "37",
+   "name": "RNCP 7 · Option 1",
+   "tracks_label": "System Administration · Unix/Kernel · Security",
+   "level": 21,
+   "events": 15,
+   "tracks": [
+    {
+     "label": "System Administration",
+     "common": false,
+     "proj_tag": "System Administration",
+     "proj": 3,
+     "xp_tag": "System Administration",
+     "xp": 50000
+    },
+    {
+     "label": "Unix/Kernel",
+     "common": false,
+     "proj_tag": "Unix & Kernel",
+     "proj": 2,
+     "xp_tag": "Unix & Kernel",
+     "xp": 30000
+    },
+    {
+     "label": "Security",
+     "common": false,
+     "proj_tag": "Security",
+     "proj": 3,
+     "xp_tag": "Security XP",
+     "xp": 50000
+    },
+    {
+     "label": "Suite",
+     "common": true,
+     "proj_tag": "Suite",
+     "proj": 1
+    },
+    {
+     "label": "Work",
+     "common": true,
+     "proj_tag": "Work",
+     "proj": 2
+    },
+    {
+     "label": "Group",
+     "common": true,
+     "proj_tag": "Group",
+     "proj": 2
+    }
+   ]
+  },
+  "44": {
+   "id": "44",
+   "name": "RNCP 7 · Option 2",
+   "tracks_label": "Web - Database · Artificial Intelligence",
+   "level": 21,
+   "events": 15,
+   "tracks": [
+    {
+     "label": "Web - Database",
+     "common": false,
+     "proj_tag": "Web - Database",
+     "proj": 2,
+     "xp_tag": "Web - Database XP",
+     "xp": 50000
+    },
+    {
+     "label": "Artificial Intelligence",
+     "common": false,
+     "proj_tag": "Artificial Intelligence",
+     "proj": 3,
+     "xp_tag": "Artificial Intelligence XP",
+     "xp": 70000
+    },
+    {
+     "label": "Suite",
+     "common": true,
+     "proj_tag": "Suite",
+     "proj": 1
+    },
+    {
+     "label": "Work",
+     "common": true,
+     "proj_tag": "Work",
+     "proj": 2
+    },
+    {
+     "label": "Group",
+     "common": true,
+     "proj_tag": "Group",
+     "proj": 2
+    }
+   ]
+  },
+  "14": {
+   "id": "14",
+   "name": "RNCP 6 · Option 1",
+   "tracks_label": "Web · Mobile",
+   "level": 17,
+   "events": 10,
+   "tracks": [
+    {
+     "label": "Web",
+     "common": false,
+     "proj_tag": "Web",
+     "proj": 2,
+     "xp_tag": "Web XP",
+     "xp": 15000
+    },
+    {
+     "label": "Mobile",
+     "common": false,
+     "proj_tag": "Mobile",
+     "proj": 2,
+     "xp_tag": "Mobile XP",
+     "xp": 10000
+    },
+    {
+     "label": "Suite",
+     "common": true,
+     "proj_tag": "Suite",
+     "proj": 1
+    },
+    {
+     "label": "Work",
+     "common": true,
+     "proj_tag": "Work",
+     "proj": 2
+    },
+    {
+     "label": "Group",
+     "common": true,
+     "proj_tag": "Group",
+     "proj": 2
+    }
+   ]
+  },
+  "24": {
+   "id": "24",
+   "name": "RNCP 6 · Option 2",
+   "tracks_label": "Object Oriented Programming · Functional programming · Imperative programming",
+   "level": 17,
+   "events": 10,
+   "tracks": [
+    {
+     "label": "Object Oriented Programming",
+     "common": false,
+     "proj_tag": "Object Oriented Programming",
+     "proj": 2,
+     "xp_tag": "Object Oriented Programming XP",
+     "xp": 10000
+    },
+    {
+     "label": "Functional programming",
+     "common": false,
+     "proj_tag": "Functional Programming",
+     "proj": 2,
+     "xp_tag": "Functional Programming XP",
+     "xp": 10000
+    },
+    {
+     "label": "Imperative programming",
+     "common": false,
+     "proj_tag": "Imperative Programming",
+     "proj": 2,
+     "xp_tag": "Imperative Programming",
+     "xp": 10000
+    },
+    {
+     "label": "Suite",
+     "common": true,
+     "proj_tag": "Suite",
+     "proj": 1
+    },
+    {
+     "label": "Work",
+     "common": true,
+     "proj_tag": "Work",
+     "proj": 2
+    },
+    {
+     "label": "Group",
+     "common": true,
+     "proj_tag": "Group",
+     "proj": 2
+    }
+   ]
+  }
+ }
+}

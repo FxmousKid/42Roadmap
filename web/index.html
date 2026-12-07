@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>42Roadmap</title>
+<meta name="description" content="Plan your 42 projects toward an RNCP title and watch your level curve and every rule update.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/app.css">
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="/"><img class="logo" src="/favicon.svg" alt="" width="30" height="30"><span><b>42Roadmap</b> <span id="who" hidden></span></span></a>
+    <div class="planbar" id="planbar" hidden>
+      <span class="store" id="storeStatus"></span>
+      <span class="store" id="dataLine"></span>
+      <span class="pb-remote" id="pbRemote" hidden>
+        <span class="lbl">Plan</span><select id="planSel" aria-label="Plan"></select>
+        <button class="btn ghost sm" id="saveAsBtn" title="save the current plan under a new name and switch to it">Save as…</button>
+        <button class="btn ghost sm" id="snapBtn" title="add a version to this plan's history now">Snapshot</button>
+        <button class="btn ghost sm" id="delPlanBtn" title="delete this plan and its history from the server">Delete</button>
+        <span class="lbl">Versions</span><select id="histSel" aria-label="Versions"></select>
+      </span>
+      <button class="btn ghost sm" id="settingsBtn">Settings</button>
+    </div>
+  </header>
+
+  <section id="loading"><p class="meta" id="loadingMsg">Loading…</p></section>
+
+  <!-- landing: shown to anyone not signed in -->
+  <section id="landing" class="landing" hidden>
+    <div class="eyebrow">For 42cursus students</div>
+    <h1>Plan your road to an RNCP title</h1>
+    <p class="lead">Pick the projects you'll do, the mark you aim for and the month you'll submit each one: your level curve and every rule of your RNCP title update as you go.</p>
+    <p class="lead">It starts from your public 42 data (level, validated projects, events). Nothing about you is kept unless you say so on the next screen.</p>
+    <div class="panel consent">
+      <label class="check"><input type="checkbox" id="readConsent"><span><b>Read my public 42 data to build my roadmap</b><span class="meta">Required to log in. What is read, what is kept and why: <a href="/privacy">privacy</a>.</span></span></label>
+      <div class="row">
+        <button class="btn" id="loginBtn" disabled>Log in with 42</button>
+        <a class="btn ghost sm" id="devLogin" href="/auth/dev?login=dev-student" hidden>Dev login</a>
+      </div>
+    </div>
+    <p class="msg bad" id="landingMsg" hidden></p>
+  </section>
+
+  <!-- first visit: what we may keep, which title, which pace -->
+  <section id="wizard" class="wizard" hidden>
+    <ol class="wz-steps" id="wzSteps">
+      <li data-step="1">What we may keep</li>
+      <li data-step="2">Your RNCP title</li>
+      <li data-step="3">Your pace</li>
+    </ol>
+
+    <div class="wz-step panel" data-step="1">
+      <h1>What may we keep?</h1>
+      <p>Both are optional. Without them, nothing about you is written on the server, and your plan stays in this browser.</p>
+      <label class="check"><input type="checkbox" id="wzSave"><span><b>Save my roadmap and my 42 data on this server</b><span class="meta">Your plans, their history and a copy of your 42 data (level, validated projects, events), encrypted. Your next visits then don't need to ask 42 again. Untick it any time in Settings, which deletes them.</span></span></label>
+      <label class="check"><input type="checkbox" id="wzStats" disabled><span><b>Let my roadmap count in anonymous statistics</b><span class="meta">Your title, planned projects and level join totals that only the site's admins see. Only possible when saving is on.</span></span></label>
+      <p class="msg bad" id="wzMsg1" hidden></p>
+      <div class="wz-nav"><button class="btn" id="wzNext1">Next</button></div>
+    </div>
+
+    <div class="wz-step panel" data-step="2" hidden>
+      <h1>Which RNCP title?</h1>
+      <p>What you already count comes from your validated projects and GCC's tags. You can switch titles any time.</p>
+      <div class="tcards" id="wzTitles"></div>
+      <div class="wz-nav"><button class="btn ghost" data-back>Back</button><button class="btn" id="wzNext2" disabled>Next</button></div>
+    </div>
+
+    <div class="wz-step panel" data-step="3" hidden>
+      <h1>Your pace</h1>
+      <div class="knobs">
+        <div class="fld"><label for="wzHours">Hours per week</label><input type="number" id="wzHours" step="0.5" min="0.5" class="w70"></div>
+        <div class="fld"><label for="wzPace">Pace factor</label><input type="number" id="wzPace" step="0.1" min="0.1" max="5" class="w70"></div>
+        <div class="fld"><label for="wzDeadline">Deadline <span class="opt">optional</span></label><input type="month" id="wzDeadline"></div>
+        <div class="fld"><label for="wzTarget">Target level</label><input type="number" id="wzTarget" step="0.5" min="1" class="w70"></div>
+        <div class="fld"><label for="wzEvents">Events attended</label><input type="number" id="wzEvents" step="1" min="0" class="w70"></div>
+      </div>
+      <ul class="wz-help">
+        <li><b>Pace factor</b>: your speed against the projects' nominal hours. 1 = as estimated, 0.5 = twice as fast, 1.5 = half as long again.</li>
+        <li><b>Events</b>: pre-filled from 42, which can't tell whether you attended. Check your count on <a href="https://gcc.42.fr" target="_blank" rel="noopener">gcc.42.fr</a>.</li>
+        <li>All of this can be changed later, above your plan.</li>
+      </ul>
+      <div class="wz-nav"><button class="btn ghost" data-back>Back</button><button class="btn" id="wzDone">Build my roadmap</button></div>
+    </div>
+  </section>
+
+  <!-- the builder -->
+  <section id="app" hidden>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Goal · cursus 21</div>
+        <h1 id="title"></h1>
+        <div class="trackline" id="trackLine"></div>
+        <div class="seg" id="rncpSeg"></div>
+      </div>
+      <div class="gauge" id="gauge"></div>
+    </div>
+
+    <div class="kpis" id="statRow"></div>
+
+    <div class="knobs" id="effort">
+      <div class="fld"><div class="fl"><label for="startLevel">Start level</label><button class="r42" data-reset="startLevel" hidden title="back to your level read from 42">↺</button></div><input type="number" id="startLevel" step="0.01" min="0"></div>
+      <div class="fld"><div class="fl"><label for="startMonth">Start month</label><button class="r42" data-reset="startMonth" hidden title="back to the current month">↺</button></div><input type="month" id="startMonth"></div>
+      <div class="fld"><label for="hoursWeek">Effort · h / week</label>
+        <div class="effort"><input type="range" id="hoursRange" min="1" max="40" step="0.5" aria-label="hours per week"><input type="number" id="hoursWeek" step="0.5" min="0.5" class="w70"></div></div>
+      <div class="fld"><label for="paceFactor" title="your speed against the projects' nominal hours: 1 = as estimated, 0.5 = twice as fast. Changing it rescales every row whose hours you haven't typed yourself.">Pace factor</label><input type="number" id="paceFactor" step="0.1" min="0.1" max="5" class="w70"></div>
+      <div class="fld"><label for="deadline">Deadline <span class="opt">optional</span></label>
+        <div class="effort"><input type="month" id="deadline"><button class="ic clr" id="deadlineClr" hidden title="no deadline">×</button></div></div>
+      <div class="fld"><label for="target">Target level</label><input type="number" id="target" step="0.5" min="1" class="w70"></div>
+      <div class="fld"><div class="fl"><label for="events">Events attended</label><button class="r42" data-reset="events" hidden title="back to the count read from 42">↺</button></div><input type="number" id="events" step="1" min="0" class="w70"></div>
+      <div class="actions">
+        <button class="btn ghost sm" id="exportBtn" title="download this plan as JSON">Export</button>
+        <button class="btn ghost sm" id="importBtn" title="load a plan JSON exported earlier">Import</button>
+        <button class="btn ghost sm" id="clearBtn" title="remove every project from this plan">Clear plan</button>
+      </div>
+    </div>
+
+    <div class="sec-h"></div>
+    <div class="duo">
+      <div class="panel">
+        <div class="phead">
+          <button class="fold" id="histBtn" title="show the projects you've already validated (Common Core included) before today"><span class="chev">‹</span><span id="histLbl">History</span></button>
+          <h2>Level trajectory <span class="hint">placed by the submit months you set; the rest wait on the right</span></h2>
+          <button class="fold zoomreset" id="zoomReset" hidden title="show the whole timeline again (or double-click the chart)">Reset zoom</button>
+        </div>
+        <div id="chart"></div>
+        <div class="legend" id="legend"></div>
+      </div>
+      <div class="panel">
+        <div class="phead"><h2>Requirement coverage <span class="hint" id="covTitle"></span></h2></div>
+        <div class="coverage" id="coverage"></div>
+      </div>
+    </div>
+
+    <div class="filters" id="filters"></div>
+
+    <div class="sec-h"><h2>Your plan <span class="hint" id="planCount"></span></h2>
+      <button class="btn ghost sm" id="sortBtn" hidden title="levels add up in submit-month order; this lines the table up with it (projects without a month keep their order, at the end)">Sort by submit month</button></div>
+    <div class="panel tablewrap">
+      <table id="planTable">
+        <thead><tr>
+          <th class="dragcol"></th><th>Project</th><th class="n">Mark</th>
+          <th title="coalition bonus: ×1.042 on top of the mark (the subject bonus is the mark itself, 101–125)">Coalition</th><th class="n">Hours</th>
+          <th class="n" title="XP this row adds on top of what you already have">+XP</th>
+          <th class="n" title="your level after this project, adding projects up in submit-month order">Level</th><th>Submit by</th><th>Counts toward</th><th></th>
+        </tr></thead>
+        <tbody id="planBody"></tbody>
+      </table>
+      <p class="empty" id="planEmpty" hidden>Your plan is empty. Add projects from the list below, then give each one a submit-by month once you've decided it.</p>
+    </div>
+
+    <div class="sec-h"><h2>Add a project <span class="hint" id="catCount"></span></h2></div>
+    <div class="panel">
+      <div class="cathead">
+        <div class="tabbar" id="catTabs"></div>
+        <input type="text" class="search" id="search" placeholder="Search projects…" aria-label="Search projects">
+      </div>
+      <div class="cat" id="catList"></div>
+      <p class="note">Categories are GCC's own tags (captured from gcc.42.fr), fixed per project. A dashed chip counts toward that track's XP total only. A new row's hours are the project's nominal hours times your pace factor.</p>
+    </div>
+  </section>
+
+  <footer class="foot">42Roadmap · for 42 students · unofficial, not affiliated with 42 · <a href="/privacy">Privacy</a> · <a href="https://github.com/FxmousKid/42Roadmap" rel="noopener">GitHub</a></footer>
+</div>
+
+<!-- settings -->
+<div class="drawer" id="settings" hidden>
+  <div class="panel drawer-panel" role="dialog" aria-modal="true" aria-labelledby="setH">
+    <div class="phead"><h2 id="setH">Settings</h2><button class="ic" id="setClose" aria-label="Close settings">✕</button></div>
+
+    <div class="set-sec">
+      <h3>Your 42 data</h3>
+      <p><span id="setWho"></span> · read <span id="setRead"></span></p>
+      <div class="row"><button class="btn ghost sm" id="refreshBtn">Refresh from 42</button><span class="meta" id="refreshMsg" aria-live="polite"></span></div>
+      <p class="meta">Your level, validated and in-progress projects and events count, read from 42's API. Never your email, name or picture.</p>
+    </div>
+
+    <div class="set-sec">
+      <h3>What we may keep</h3>
+      <label class="check"><input type="checkbox" id="setSave"><span><b>Save my roadmap and my 42 data on this server</b><span class="meta">Encrypted. Unticking deletes your saved plans, their history, the copy of your 42 data and your statistics snapshot from the server. Your current plan stays in this browser.</span></span></label>
+      <label class="check"><input type="checkbox" id="setStats"><span><b>Let my roadmap count in anonymous statistics</b><span class="meta">Only possible when saving is on. Unticking deletes your statistics snapshot.</span></span></label>
+      <p class="meta" id="consentMsg" aria-live="polite"></p>
+    </div>
+
+    <div class="set-sec">
+      <h3>Your plan</h3>
+      <div class="row"><button class="btn ghost sm" id="setExport">Export plan</button><button class="btn ghost sm" id="setImport">Import plan</button></div>
+    </div>
+
+    <div class="set-sec">
+      <h3>Your data</h3>
+      <div class="row"><a class="btn ghost sm" href="/api/export" download>Download my data</a><button class="btn ghost sm danger" id="deleteAllBtn">Delete everything</button></div>
+      <p class="meta">Download my data gives everything this server holds about you as one JSON file. Delete everything removes all of it, consent records included, and logs you out.</p>
+    </div>
+
+    <div class="set-sec row">
+      <button class="btn ghost sm" id="logoutBtn">Log out</button>
+      <a href="/privacy">Privacy</a>
+      <a href="/admin" id="adminLink" hidden>Admin</a>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<div class="tip" id="tip" hidden></div>
+</body>
+</html>

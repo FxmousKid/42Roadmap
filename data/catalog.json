@@ -1,0 +1,1953 @@
+[
+{
+"slug": "42cursus-42sh",
+"name": "42sh",
+"url": "https://projects.intra.42.fr/projects/42cursus-42sh",
+"base_xp": 15750,
+"hours": 294,
+"solo": false,
+"members": "4-5",
+"tags": [
+"Group",
+"Suite"
+],
+"project_id": 1854,
+"layer": "System & Kernel"
+},
+{
+"slug": "abstract_data",
+"name": "Abstract_data",
+"url": "https://projects.intra.42.fr/projects/abstract_data",
+"base_xp": 20084,
+"hours": 290,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Object Oriented Programming",
+"Object Oriented Programming XP"
+],
+"project_id": 2371,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-avaj-launcher",
+"name": "avaj-launcher",
+"url": "https://projects.intra.42.fr/projects/42cursus-avaj-launcher",
+"base_xp": 4200,
+"hours": 50,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Object Oriented Programming",
+"Object Oriented Programming XP"
+],
+"project_id": 1435,
+"layer": "Development"
+},
+{
+"slug": "bgp-at-doors-of-autonomous-systems-is-simple",
+"name": "Bgp At Doors of Autonomous Systems is Simple",
+"url": "https://projects.intra.42.fr/projects/bgp-at-doors-of-autonomous-systems-is-simple",
+"base_xp": 22450,
+"hours": 200,
+"solo": false,
+"members": "2-3",
+"tags": [
+"Group",
+"Suite",
+"System Administration"
+],
+"project_id": 2071,
+"layer": "Devops & Network"
+},
+{
+"slug": "42cursus-bomberman",
+"name": "bomberman",
+"url": "https://projects.intra.42.fr/projects/42cursus-bomberman",
+"base_xp": 25200,
+"hours": 196,
+"solo": false,
+"members": "4-5",
+"tags": [
+"Group",
+"Object Oriented Programming",
+"Object Oriented Programming XP"
+],
+"project_id": 1389,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-boot2root",
+"name": "boot2root",
+"url": "https://projects.intra.42.fr/projects/42cursus-boot2root",
+"base_xp": 11500,
+"hours": 49,
+"solo": false,
+"members": "2-4",
+"tags": [
+"Group",
+"Imperative Programming",
+"Security",
+"Security XP"
+],
+"project_id": 1446,
+"layer": "Security"
+},
+{
+"slug": "42cursus-camagru",
+"name": "camagru",
+"url": "https://projects.intra.42.fr/projects/42cursus-camagru",
+"base_xp": 4200,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Object Oriented Programming",
+"Object Oriented Programming XP",
+"Web",
+"Web - Database",
+"Web - Database XP",
+"Web XP"
+],
+"project_id": 1396,
+"layer": "Security"
+},
+{
+"slug": "42cursus-cloud-1",
+"name": "cloud-1",
+"url": "https://projects.intra.42.fr/projects/42cursus-cloud-1",
+"base_xp": 9450,
+"hours": 100,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"System Administration"
+],
+"project_id": 1414,
+"layer": "Devops & Network"
+},
+{
+"slug": "42cursus-corewar",
+"name": "corewar",
+"url": "https://projects.intra.42.fr/projects/42cursus-corewar",
+"base_xp": 17500,
+"hours": 196,
+"solo": false,
+"members": "2-4",
+"tags": [
+"Group"
+],
+"project_id": 1475,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-darkly",
+"name": "darkly",
+"url": "https://projects.intra.42.fr/projects/42cursus-darkly",
+"base_xp": 6300,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Object Oriented Programming",
+"Object Oriented Programming XP",
+"Security",
+"Security XP",
+"Web",
+"Web - Database",
+"Web - Database XP",
+"Web XP"
+],
+"project_id": 1405,
+"layer": "Security"
+},
+{
+"slug": "42cursus-death",
+"name": "death",
+"url": "https://projects.intra.42.fr/projects/42cursus-death",
+"base_xp": 35700,
+"hours": 147,
+"solo": false,
+"members": "2",
+"tags": [
+"Group"
+],
+"project_id": 1445,
+"layer": "Security"
+},
+{
+"slug": "42cursus-doom-nukem",
+"name": "doom-nukem",
+"url": "https://projects.intra.42.fr/projects/42cursus-doom-nukem",
+"base_xp": 15750,
+"hours": 294,
+"solo": false,
+"members": "3-4",
+"tags": [
+"Group",
+"Suite"
+],
+"project_id": 1458,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-drivers-and-interrupts",
+"name": "drivers-and-interrupts",
+"url": "https://projects.intra.42.fr/projects/42cursus-drivers-and-interrupts",
+"base_xp": 15750,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Unix & Kernel"
+],
+"project_id": 1422,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-dslr",
+"name": "dslr",
+"url": "https://projects.intra.42.fr/projects/42cursus-dslr",
+"base_xp": 6000,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP",
+"Group"
+],
+"project_id": 1453,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-expert-system",
+"name": "expert-system",
+"url": "https://projects.intra.42.fr/projects/42cursus-expert-system",
+"base_xp": 9450,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP",
+"Group"
+],
+"project_id": 1384,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-famine",
+"name": "famine",
+"url": "https://projects.intra.42.fr/projects/42cursus-famine",
+"base_xp": 9450,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Security",
+"Security XP"
+],
+"project_id": 1430,
+"layer": "Security"
+},
+{
+"slug": "42cursus-filesystem",
+"name": "filesystem",
+"url": "https://projects.intra.42.fr/projects/42cursus-filesystem",
+"base_xp": 15750,
+"hours": 196,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Unix & Kernel"
+],
+"project_id": 1423,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-fix-me",
+"name": "fix-me",
+"url": "https://projects.intra.42.fr/projects/42cursus-fix-me",
+"base_xp": 15750,
+"hours": 196,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Object Oriented Programming",
+"Object Oriented Programming XP"
+],
+"project_id": 1437,
+"layer": "Devops & Network"
+},
+{
+"slug": "freddie-mercury",
+"name": "freddie-mercury",
+"url": "https://projects.intra.42.fr/projects/freddie-mercury",
+"base_xp": 12600,
+"hours": 112,
+"solo": true,
+"members": "1-2",
+"tags": [
+"Group"
+],
+"project_id": 1883,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-ft_ality",
+"name": "ft_ality",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_ality",
+"base_xp": 4200,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Functional Programming",
+"Functional Programming XP",
+"Group"
+],
+"project_id": 1407,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-ft_hangouts",
+"name": "ft_hangouts",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_hangouts",
+"base_xp": 4200,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Mobile",
+"Mobile XP",
+"Object Oriented Programming",
+"Object Oriented Programming XP"
+],
+"project_id": 1379,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "ft_kalman",
+"name": "ft_kalman",
+"url": "https://projects.intra.42.fr/projects/ft_kalman",
+"base_xp": 16800,
+"hours": 210,
+"solo": false,
+"members": "2",
+"tags": [
+"Group"
+],
+"project_id": 2098,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "ft_lgtm",
+"name": "ft_lgtm",
+"url": "https://projects.intra.42.fr/projects/ft_lgtm",
+"base_xp": 16200,
+"hours": 180,
+"solo": false,
+"members": "2",
+"tags": [
+"System Administration"
+],
+"project_id": 2747,
+"layer": "Devops & Network"
+},
+{
+"slug": "42cursus-ft_linear_regression",
+"name": "ft_linear_regression",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_linear_regression",
+"base_xp": 4200,
+"hours": 70,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP"
+],
+"project_id": 1391,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-ft_linux",
+"name": "ft_linux",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_linux",
+"base_xp": 4200,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1415,
+"layer": "System & Kernel"
+},
+{
+"slug": "ft_malcolm",
+"name": "ft_malcolm",
+"url": "https://projects.intra.42.fr/projects/ft_malcolm",
+"base_xp": 6000,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Security",
+"Security XP"
+],
+"project_id": 1840,
+"layer": "Security"
+},
+{
+"slug": "ft_minecraft",
+"name": "ft_minecraft",
+"url": "https://projects.intra.42.fr/projects/ft_minecraft",
+"base_xp": 20750,
+"hours": 560,
+"solo": false,
+"members": "2-4",
+"tags": [
+"Group"
+],
+"project_id": 2126,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "ft_newton",
+"name": "ft_newton",
+"url": "https://projects.intra.42.fr/projects/ft_newton",
+"base_xp": 24360,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Group"
+],
+"project_id": 1962,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-ft_nmap",
+"name": "ft_nmap",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_nmap",
+"base_xp": 15750,
+"hours": 49,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"System Administration"
+],
+"project_id": 1400,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-ft_ping",
+"name": "ft_ping",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_ping",
+"base_xp": 4200,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [
+"System Administration"
+],
+"project_id": 1397,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-ft_script",
+"name": "ft_script",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_script",
+"base_xp": 4200,
+"hours": 56,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1466,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-ft_select",
+"name": "ft_select",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_select",
+"base_xp": 4200,
+"hours": 56,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1469,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-ft_shield",
+"name": "ft_shield",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_shield",
+"base_xp": 15750,
+"hours": 196,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Security",
+"Security XP"
+],
+"project_id": 1447,
+"layer": "Security"
+},
+{
+"slug": "42cursus-ft_ssl_md5",
+"name": "ft_ssl_md5",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_ssl_md5",
+"base_xp": 9450,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Security",
+"Security XP"
+],
+"project_id": 1451,
+"layer": "Security"
+},
+{
+"slug": "42cursus-ft_traceroute",
+"name": "ft_traceroute",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_traceroute",
+"base_xp": 4200,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [
+"System Administration"
+],
+"project_id": 1399,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-ft_turing",
+"name": "ft_turing",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_turing",
+"base_xp": 9450,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Functional Programming",
+"Functional Programming XP",
+"Group"
+],
+"project_id": 1403,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-ft_vox",
+"name": "ft_vox",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_vox",
+"base_xp": 15750,
+"hours": 147,
+"solo": false,
+"members": "2",
+"tags": [
+"Group"
+],
+"project_id": 1449,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-gomoku",
+"name": "gomoku",
+"url": "https://projects.intra.42.fr/projects/42cursus-gomoku",
+"base_xp": 25200,
+"hours": 196,
+"solo": false,
+"members": "2",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP",
+"Group"
+],
+"project_id": 1383,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-guimp",
+"name": "guimp",
+"url": "https://projects.intra.42.fr/projects/42cursus-guimp",
+"base_xp": 12600,
+"hours": 147,
+"solo": false,
+"members": "3",
+"tags": [
+"Group"
+],
+"project_id": 1455,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-h42n42",
+"name": "h42n42",
+"url": "https://projects.intra.42.fr/projects/42cursus-h42n42",
+"base_xp": 9450,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Functional Programming",
+"Functional Programming XP",
+"Object Oriented Programming",
+"Object Oriented Programming XP",
+"Web",
+"Web - Database",
+"Web - Database XP",
+"Web XP"
+],
+"project_id": 1429,
+"layer": "Web & Mobile"
+},
+{
+"slug": "42cursus-humangl",
+"name": "humangl",
+"url": "https://projects.intra.42.fr/projects/42cursus-humangl",
+"base_xp": 4200,
+"hours": 49,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Suite"
+],
+"project_id": 1394,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-hypertube",
+"name": "hypertube",
+"url": "https://projects.intra.42.fr/projects/42cursus-hypertube",
+"base_xp": 15750,
+"hours": 196,
+"solo": false,
+"members": "2-4",
+"tags": [
+"Group",
+"Object Oriented Programming",
+"Object Oriented Programming XP",
+"Web",
+"Web - Database",
+"Web - Database XP",
+"Web XP"
+],
+"project_id": 1402,
+"layer": "Devops & Network"
+},
+{
+"slug": "inception-of-context",
+"name": "Inception of context",
+"url": "https://projects.intra.42.fr/projects/inception-of-context",
+"base_xp": 19800,
+"hours": 220,
+"solo": false,
+"members": "2-3",
+"tags": [
+"System Administration"
+],
+"project_id": 2746,
+"layer": "Devops & Network"
+},
+{
+"slug": "inception-of-wisdom",
+"name": "Inception of wisdom",
+"url": "https://projects.intra.42.fr/projects/inception-of-wisdom",
+"base_xp": 21600,
+"hours": 240,
+"solo": false,
+"members": "2-3",
+"tags": [
+"System Administration"
+],
+"project_id": 2750,
+"layer": "Devops & Network"
+},
+{
+"slug": "inception-of-things",
+"name": "Inception-of-Things",
+"url": "https://projects.intra.42.fr/projects/inception-of-things",
+"base_xp": 25450,
+"hours": 200,
+"solo": false,
+"members": "2-3",
+"tags": [
+"Group",
+"Suite",
+"System Administration"
+],
+"project_id": 2064,
+"layer": "Devops & Network"
+},
+{
+"slug": "42cursus-kfs-1",
+"name": "kfs-1",
+"url": "https://projects.intra.42.fr/projects/42cursus-kfs-1",
+"base_xp": 15750,
+"hours": 294,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1425,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-kfs-2",
+"name": "kfs-2",
+"url": "https://projects.intra.42.fr/projects/42cursus-kfs-2",
+"base_xp": 15750,
+"hours": 294,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Suite",
+"Unix & Kernel"
+],
+"project_id": 1424,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-kfs-3",
+"name": "kfs-3",
+"url": "https://projects.intra.42.fr/projects/42cursus-kfs-3",
+"base_xp": 35700,
+"hours": 294,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Unix & Kernel"
+],
+"project_id": 1426,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-kfs-4",
+"name": "kfs-4",
+"url": "https://projects.intra.42.fr/projects/42cursus-kfs-4",
+"base_xp": 25200,
+"hours": 196,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Unix & Kernel"
+],
+"project_id": 1431,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-kfs-5",
+"name": "kfs-5",
+"url": "https://projects.intra.42.fr/projects/42cursus-kfs-5",
+"base_xp": 35700,
+"hours": 392,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Unix & Kernel"
+],
+"project_id": 1432,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-kfs-6",
+"name": "kfs-6",
+"url": "https://projects.intra.42.fr/projects/42cursus-kfs-6",
+"base_xp": 25200,
+"hours": 294,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Unix & Kernel"
+],
+"project_id": 1438,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-kfs-7",
+"name": "kfs-7",
+"url": "https://projects.intra.42.fr/projects/42cursus-kfs-7",
+"base_xp": 35700,
+"hours": 630,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Unix & Kernel"
+],
+"project_id": 1439,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-kfs-8",
+"name": "kfs-8",
+"url": "https://projects.intra.42.fr/projects/42cursus-kfs-8",
+"base_xp": 15750,
+"hours": 196,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Unix & Kernel"
+],
+"project_id": 1440,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-kfs-9",
+"name": "kfs-9",
+"url": "https://projects.intra.42.fr/projects/42cursus-kfs-9",
+"base_xp": 15750,
+"hours": 245,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Unix & Kernel"
+],
+"project_id": 1441,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-kfs-x",
+"name": "kfs-x",
+"url": "https://projects.intra.42.fr/projects/42cursus-kfs-x",
+"base_xp": 35700,
+"hours": 56,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Unix & Kernel"
+],
+"project_id": 1442,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-krpsim",
+"name": "krpsim",
+"url": "https://projects.intra.42.fr/projects/42cursus-krpsim",
+"base_xp": 9450,
+"hours": 49,
+"solo": false,
+"members": "2-3",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP",
+"Group"
+],
+"project_id": 1392,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "leaffliction",
+"name": "Leaffliction",
+"url": "https://projects.intra.42.fr/projects/leaffliction",
+"base_xp": 15750,
+"hours": 294,
+"solo": false,
+"members": "2-3",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP",
+"Group"
+],
+"project_id": 2372,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "learn2slither",
+"name": "Learn2Slither",
+"url": "https://projects.intra.42.fr/projects/learn2slither",
+"base_xp": 9450,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP"
+],
+"project_id": 2551,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-lem-ipc",
+"name": "lem-ipc",
+"url": "https://projects.intra.42.fr/projects/42cursus-lem-ipc",
+"base_xp": 9450,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1464,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-lem_in",
+"name": "lem_in",
+"url": "https://projects.intra.42.fr/projects/42cursus-lem_in",
+"base_xp": 9450,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Group"
+],
+"project_id": 1470,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "libasm",
+"name": "libasm",
+"url": "https://projects.intra.42.fr/projects/libasm",
+"base_xp": 966,
+"hours": 20,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1330,
+"layer": "Development"
+},
+{
+"slug": "libftpp",
+"name": "libftpp",
+"url": "https://projects.intra.42.fr/projects/libftpp",
+"base_xp": 5880,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Object Oriented Programming",
+"Object Oriented Programming XP"
+],
+"project_id": 2550,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-little-penguin-1",
+"name": "little-penguin-1",
+"url": "https://projects.intra.42.fr/projects/42cursus-little-penguin-1",
+"base_xp": 9450,
+"hours": 100,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1416,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-malloc",
+"name": "malloc",
+"url": "https://projects.intra.42.fr/projects/42cursus-malloc",
+"base_xp": 9450,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1468,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-matcha",
+"name": "matcha",
+"url": "https://projects.intra.42.fr/projects/42cursus-matcha",
+"base_xp": 9450,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Object Oriented Programming",
+"Object Oriented Programming XP",
+"Web",
+"Web - Database",
+"Web - Database XP",
+"Web XP"
+],
+"project_id": 1401,
+"layer": "Security"
+},
+{
+"slug": "matrix",
+"name": "matrix",
+"url": "https://projects.intra.42.fr/projects/matrix",
+"base_xp": 7000,
+"hours": 110,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP"
+],
+"project_id": 2077,
+"layer": "Cryptography & Maths"
+},
+{
+"slug": "42cursus-matt-daemon",
+"name": "matt-daemon",
+"url": "https://projects.intra.42.fr/projects/42cursus-matt-daemon",
+"base_xp": 9450,
+"hours": 49,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1420,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-mod1",
+"name": "mod1",
+"url": "https://projects.intra.42.fr/projects/42cursus-mod1",
+"base_xp": 9450,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Group"
+],
+"project_id": 1462,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-multilayer-perceptron",
+"name": "multilayer-perceptron",
+"url": "https://projects.intra.42.fr/projects/42cursus-multilayer-perceptron",
+"base_xp": 9450,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP"
+],
+"project_id": 1457,
+"layer": "Cryptography & Maths"
+},
+{
+"slug": "42cursus-music-room",
+"name": "music-room",
+"url": "https://projects.intra.42.fr/projects/42cursus-music-room",
+"base_xp": 25200,
+"hours": 196,
+"solo": false,
+"members": "2-4",
+"tags": [
+"Group",
+"Mobile",
+"Mobile XP",
+"Web",
+"Web - Database",
+"Web - Database XP",
+"Web XP"
+],
+"project_id": 1427,
+"layer": "Security"
+},
+{
+"slug": "42cursus-n-puzzle",
+"name": "n-puzzle",
+"url": "https://projects.intra.42.fr/projects/42cursus-n-puzzle",
+"base_xp": 9450,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Group"
+],
+"project_id": 1385,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-nibbler",
+"name": "nibbler",
+"url": "https://projects.intra.42.fr/projects/42cursus-nibbler",
+"base_xp": 9450,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Object Oriented Programming",
+"Object Oriented Programming XP"
+],
+"project_id": 1386,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "nm",
+"name": "nm",
+"url": "https://projects.intra.42.fr/projects/nm",
+"base_xp": 9450,
+"hours": 112,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1467,
+"layer": "System & Kernel"
+},
+{
+"slug": "open-project",
+"name": "Open Project",
+"url": "https://projects.intra.42.fr/projects/open-project",
+"base_xp": 31500,
+"hours": 1440,
+"solo": false,
+"members": "4-5",
+"tags": [
+"Group"
+],
+"project_id": 1635,
+"layer": "Development"
+},
+{
+"slug": "42cursus-override",
+"name": "override",
+"url": "https://projects.intra.42.fr/projects/42cursus-override",
+"base_xp": 35700,
+"hours": 196,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Security",
+"Security XP",
+"Suite"
+],
+"project_id": 1448,
+"layer": "Security"
+},
+{
+"slug": "peace_break",
+"name": "Peace_Break",
+"url": "https://projects.intra.42.fr/projects/peace_break",
+"base_xp": 9000,
+"hours": 150,
+"solo": false,
+"members": "2-3",
+"tags": [
+"Mobile",
+"Mobile XP"
+],
+"project_id": 2552,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-pestilence",
+"name": "pestilence",
+"url": "https://projects.intra.42.fr/projects/42cursus-pestilence",
+"base_xp": 15750,
+"hours": 196,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Security",
+"Security XP",
+"Suite"
+],
+"project_id": 1443,
+"layer": "Security"
+},
+{
+"slug": "42cursus-process-and-memory",
+"name": "process-and-memory",
+"url": "https://projects.intra.42.fr/projects/42cursus-process-and-memory",
+"base_xp": 9450,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Unix & Kernel"
+],
+"project_id": 1421,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-rainfall",
+"name": "rainfall",
+"url": "https://projects.intra.42.fr/projects/42cursus-rainfall",
+"base_xp": 25200,
+"hours": 224,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Security",
+"Security XP"
+],
+"project_id": 1417,
+"layer": "Security"
+},
+{
+"slug": "ready-set-boole",
+"name": "ready set boole",
+"url": "https://projects.intra.42.fr/projects/ready-set-boole",
+"base_xp": 7000,
+"hours": 110,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP"
+],
+"project_id": 2076,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-red-tetris",
+"name": "red-tetris",
+"url": "https://projects.intra.42.fr/projects/42cursus-red-tetris",
+"base_xp": 15750,
+"hours": 147,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Object Oriented Programming",
+"Object Oriented Programming XP",
+"Web",
+"Web - Database",
+"Web - Database XP",
+"Web XP"
+],
+"project_id": 1428,
+"layer": "Devops & Network"
+},
+{
+"slug": "retroemu",
+"name": "RetroEmu",
+"url": "https://projects.intra.42.fr/projects/retroemu",
+"base_xp": 37800,
+"hours": 420,
+"solo": false,
+"members": "2-4",
+"tags": [
+"Object Oriented Programming",
+"Object Oriented Programming XP",
+"Unix & Kernel"
+],
+"project_id": 2749,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-rt",
+"name": "rt",
+"url": "https://projects.intra.42.fr/projects/42cursus-rt",
+"base_xp": 20750,
+"hours": 294,
+"solo": false,
+"members": "3-4",
+"tags": [
+"Group",
+"Suite"
+],
+"project_id": 1855,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-rubik",
+"name": "rubik",
+"url": "https://projects.intra.42.fr/projects/42cursus-rubik",
+"base_xp": 9450,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Group"
+],
+"project_id": 1393,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-shaderpixel",
+"name": "shaderpixel",
+"url": "https://projects.intra.42.fr/projects/42cursus-shaderpixel",
+"base_xp": 15750,
+"hours": 147,
+"solo": false,
+"members": "2",
+"tags": [
+"Group"
+],
+"project_id": 1454,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-snow-crash",
+"name": "snow-crash",
+"url": "https://projects.intra.42.fr/projects/42cursus-snow-crash",
+"base_xp": 9450,
+"hours": 147,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Security",
+"Security XP"
+],
+"project_id": 1404,
+"layer": "Security"
+},
+{
+"slug": "startup-experience",
+"name": "Startup Experience",
+"url": "https://projects.intra.42.fr/projects/startup-experience",
+"base_xp": 63000,
+"hours": 0,
+"solo": true,
+"members": "n/a",
+"tags": [
+"Professional Experience",
+"Work"
+],
+"project_id": 1662,
+"layer": "Professional Experience"
+},
+{
+"slug": "42cursus-strace",
+"name": "strace",
+"url": "https://projects.intra.42.fr/projects/42cursus-strace",
+"base_xp": 9450,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1388,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-swifty-companion",
+"name": "swifty-companion",
+"url": "https://projects.intra.42.fr/projects/42cursus-swifty-companion",
+"base_xp": 4200,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Mobile",
+"Mobile XP",
+"Object Oriented Programming",
+"Object Oriented Programming XP"
+],
+"project_id": 1395,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-swifty-proteins",
+"name": "swifty-proteins",
+"url": "https://projects.intra.42.fr/projects/42cursus-swifty-proteins",
+"base_xp": 15750,
+"hours": 147,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Mobile",
+"Mobile XP",
+"Object Oriented Programming",
+"Object Oriented Programming XP"
+],
+"project_id": 1406,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-swingy",
+"name": "swingy",
+"url": "https://projects.intra.42.fr/projects/42cursus-swingy",
+"base_xp": 9450,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Object Oriented Programming",
+"Object Oriented Programming XP"
+],
+"project_id": 1436,
+"layer": "Development"
+},
+{
+"slug": "42cursus-taskmaster",
+"name": "taskmaster",
+"url": "https://projects.intra.42.fr/projects/42cursus-taskmaster",
+"base_xp": 9450,
+"hours": 98,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"System Administration",
+"Unix & Kernel"
+],
+"project_id": 1381,
+"layer": "System & Kernel"
+},
+{
+"slug": "tinky-winkey",
+"name": "tinky-winkey",
+"url": "https://projects.intra.42.fr/projects/tinky-winkey",
+"base_xp": 16800,
+"hours": 210,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Security",
+"Security XP"
+],
+"project_id": 2097,
+"layer": "Security"
+},
+{
+"slug": "tokenizeart",
+"name": "TokenizeArt",
+"url": "https://projects.intra.42.fr/projects/tokenizeart",
+"base_xp": 9450,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Web",
+"Web - Database",
+"Web - Database XP",
+"Web XP"
+],
+"project_id": 2600,
+"layer": "Web & Mobile"
+},
+{
+"slug": "tokenizer",
+"name": "Tokenizer",
+"url": "https://projects.intra.42.fr/projects/tokenizer",
+"base_xp": 9450,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Web",
+"Web - Database",
+"Web - Database XP",
+"Web XP"
+],
+"project_id": 2485,
+"layer": "Web & Mobile"
+},
+{
+"slug": "42cursus-total-perspective-vortex",
+"name": "total-perspective-vortex",
+"url": "https://projects.intra.42.fr/projects/42cursus-total-perspective-vortex",
+"base_xp": 9450,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Artificial Intelligence",
+"Artificial Intelligence XP",
+"Suite"
+],
+"project_id": 1460,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "unleashthebox",
+"name": "UnleashTheBox",
+"url": "https://projects.intra.42.fr/projects/unleashthebox",
+"base_xp": 15750,
+"hours": 147,
+"solo": true,
+"members": "Solo",
+"tags": [
+"Security",
+"Security XP"
+],
+"project_id": 2393,
+"layer": "Security"
+},
+{
+"slug": "42cursus-userspace_digressions",
+"name": "userspace_digressions",
+"url": "https://projects.intra.42.fr/projects/42cursus-userspace_digressions",
+"base_xp": 16800,
+"hours": 294,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Unix & Kernel"
+],
+"project_id": 1456,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-war",
+"name": "war",
+"url": "https://projects.intra.42.fr/projects/42cursus-war",
+"base_xp": 35700,
+"hours": 196,
+"solo": false,
+"members": "2",
+"tags": [
+"Group"
+],
+"project_id": 1444,
+"layer": "Security"
+},
+{
+"slug": "42cursus-woody-woodpacker",
+"name": "woody-woodpacker",
+"url": "https://projects.intra.42.fr/projects/42cursus-woody-woodpacker",
+"base_xp": 9450,
+"hours": 49,
+"solo": false,
+"members": "2",
+"tags": [
+"Group",
+"Imperative Programming",
+"Security",
+"Security XP"
+],
+"project_id": 1419,
+"layer": "System & Kernel"
+},
+{
+"slug": "work-experience-i",
+"name": "Work Experience I",
+"url": "https://projects.intra.42.fr/projects/work-experience-i",
+"base_xp": 42000,
+"hours": 0,
+"solo": true,
+"members": "n/a",
+"tags": [
+"Professional Experience",
+"Work"
+],
+"project_id": 1638,
+"layer": "Professional Experience"
+},
+{
+"slug": "work-experience-ii",
+"name": "Work Experience II",
+"url": "https://projects.intra.42.fr/projects/work-experience-ii",
+"base_xp": 63000,
+"hours": 0,
+"solo": true,
+"members": "n/a",
+"tags": [
+"Professional Experience",
+"Work"
+],
+"project_id": 1644,
+"layer": "Professional Experience"
+},
+{
+"slug": "42cursus-xv",
+"name": "xv",
+"url": "https://projects.intra.42.fr/projects/42cursus-xv",
+"base_xp": 22000,
+"hours": 392,
+"solo": false,
+"members": "2-4",
+"tags": [
+"Group"
+],
+"project_id": 1408,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-zappy",
+"name": "zappy",
+"url": "https://projects.intra.42.fr/projects/42cursus-zappy",
+"base_xp": 25200,
+"hours": 294,
+"solo": false,
+"members": "2-4",
+"tags": [
+"Group",
+"Imperative Programming",
+"Unix & Kernel"
+],
+"project_id": 1463,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-42run",
+"name": "42run",
+"url": "https://projects.intra.42.fr/projects/42cursus-42run",
+"base_xp": 9450,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1387,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-abstract-vm",
+"name": "abstract-vm",
+"url": "https://projects.intra.42.fr/projects/42cursus-abstract-vm",
+"base_xp": 9450,
+"hours": 168,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1461,
+"layer": "Development"
+},
+{
+"slug": "42cursus-agent-smith",
+"name": "Agent smith",
+"url": "https://projects.intra.42.fr/projects/42cursus-agent-smith",
+"base_xp": 10042,
+"hours": 100,
+"solo": false,
+"members": "2-3",
+"tags": [],
+"project_id": 2743,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "b",
+"name": "B",
+"url": "https://projects.intra.42.fr/projects/b",
+"base_xp": 9450,
+"hours": 50,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 2606,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-call-me-maybe",
+"name": "Call Me Maybe",
+"url": "https://projects.intra.42.fr/projects/42cursus-call-me-maybe",
+"base_xp": 1764,
+"hours": 80,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 2745,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "cc1",
+"name": "cc1",
+"url": "https://projects.intra.42.fr/projects/cc1",
+"base_xp": 50000,
+"hours": 300,
+"solo": true,
+"members": "1-2",
+"tags": [],
+"project_id": 2625,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-computorv1",
+"name": "computorv1",
+"url": "https://projects.intra.42.fr/projects/42cursus-computorv1",
+"base_xp": 4200,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1382,
+"layer": "Cryptography & Maths"
+},
+{
+"slug": "42cursus-computorv2",
+"name": "computorv2",
+"url": "https://projects.intra.42.fr/projects/42cursus-computorv2",
+"base_xp": 9450,
+"hours": 147,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1433,
+"layer": "Cryptography & Maths"
+},
+{
+"slug": "datomic",
+"name": "Datomic",
+"url": "https://projects.intra.42.fr/projects/datomic",
+"base_xp": 0,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 2751,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-dr-quine",
+"name": "dr-quine",
+"url": "https://projects.intra.42.fr/projects/42cursus-dr-quine",
+"base_xp": 2520,
+"hours": 14,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1418,
+"layer": "System & Kernel"
+},
+{
+"slug": "ecomesh",
+"name": "Ecomesh",
+"url": "https://projects.intra.42.fr/projects/ecomesh",
+"base_xp": 19286,
+"hours": 200,
+"solo": false,
+"members": "2-3",
+"tags": [],
+"project_id": 2752,
+"layer": "Devops & Network"
+},
+{
+"slug": "ft_kleene",
+"name": "ft_kleene",
+"url": "https://projects.intra.42.fr/projects/ft_kleene",
+"base_xp": 13500,
+"hours": 140,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 2531,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "ft_lex",
+"name": "ft_lex",
+"url": "https://projects.intra.42.fr/projects/ft_lex",
+"base_xp": 15000,
+"hours": 250,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 2380,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-ft_ls",
+"name": "ft_ls",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_ls",
+"base_xp": 4200,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1479,
+"layer": "System & Kernel"
+},
+{
+"slug": "42cursus-ft_ssl_des",
+"name": "ft_ssl_des",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_ssl_des",
+"base_xp": 9450,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1452,
+"layer": "Security"
+},
+{
+"slug": "42cursus-ft_ssl_rsa",
+"name": "ft_ssl_rsa",
+"url": "https://projects.intra.42.fr/projects/42cursus-ft_ssl_rsa",
+"base_xp": 15750,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1450,
+"layer": "Security"
+},
+{
+"slug": "ft_yacc",
+"name": "ft_yacc",
+"url": "https://projects.intra.42.fr/projects/ft_yacc",
+"base_xp": 20000,
+"hours": 300,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 2381,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "ftl_quantum",
+"name": "Ftl_quantum",
+"url": "https://projects.intra.42.fr/projects/ftl_quantum",
+"base_xp": 6500,
+"hours": 98,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 2225,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-in-the-shadows",
+"name": "in-the-shadows",
+"url": "https://projects.intra.42.fr/projects/42cursus-in-the-shadows",
+"base_xp": 9450,
+"hours": 147,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1409,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "part_time-i",
+"name": "Part_Time I",
+"url": "https://projects.intra.42.fr/projects/part_time-i",
+"base_xp": 42000,
+"hours": 960,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1650,
+"layer": "Professional Experience"
+},
+{
+"slug": "part_time-ii",
+"name": "Part_Time II",
+"url": "https://projects.intra.42.fr/projects/part_time-ii",
+"base_xp": 63000,
+"hours": 960,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1656,
+"layer": "Professional Experience"
+},
+{
+"slug": "42cursus-particle-system",
+"name": "particle-system",
+"url": "https://projects.intra.42.fr/projects/42cursus-particle-system",
+"base_xp": 15750,
+"hours": 147,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1410,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "42cursus-rag-against-the-machine",
+"name": "RAG against the machine",
+"url": "https://projects.intra.42.fr/projects/42cursus-rag-against-the-machine",
+"base_xp": 7717,
+"hours": 150,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 2744,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "42cursus-scop",
+"name": "scop",
+"url": "https://projects.intra.42.fr/projects/42cursus-scop",
+"base_xp": 9450,
+"hours": 49,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 1390,
+"layer": "Graphics & Gaming"
+},
+{
+"slug": "supercharge",
+"name": "Supercharge",
+"url": "https://projects.intra.42.fr/projects/supercharge",
+"base_xp": 12600,
+"hours": 140,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 2748,
+"layer": "Algo & AI & Data"
+},
+{
+"slug": "tokenzwap",
+"name": "TokenZwap",
+"url": "https://projects.intra.42.fr/projects/tokenzwap",
+"base_xp": 9000,
+"hours": 150,
+"solo": true,
+"members": "Solo",
+"tags": [],
+"project_id": 2719,
+"layer": "Web & Mobile"
+},
+{
+"slug": "very_real_engine",
+"name": "Very_Real_Engine",
+"url": "https://projects.intra.42.fr/projects/very_real_engine",
+"base_xp": 30000,
+"hours": 600,
+"solo": false,
+"members": "2-4",
+"tags": [],
+"project_id": 2553,
+"layer": "Graphics & Gaming"
+}
+]
