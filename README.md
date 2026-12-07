@@ -137,6 +137,10 @@ ft_ssl_rsa) counts toward no rule, only level. When 42 changes something, re-cap
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+## License
+
+MIT, see [`LICENSE`](LICENSE).
+
 ## Credits
 
 - The level table and coalition factor come from [42calculator.fr](https://42calculator.fr) by lucas-ht.
