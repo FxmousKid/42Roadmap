@@ -113,6 +113,31 @@ Sessions and saved data are unaffected: they depend on `ROADMAP_SECRET`, not on 
 Merge to `main`, then press **Deploy** in Coolify. Watch the health check turn green, then open the site and log
 in. Schema migrations run at startup (`server/storage.py`).
 
+Or, from a clone on a machine that can reach Coolify (the Coolify server itself works best), run
+`scripts/publish.sh` (or `make publish`). It pulls `main`, runs the tests, pushes, asks Coolify to deploy, follows
+the deploy until it finishes, then checks `/healthz` on the live site. A Coolify webhook isn't needed: the script
+talks to Coolify's API directly, so this also works when Coolify isn't reachable from GitHub.
+
+One-time setup:
+
+1. In Coolify, turn on API access (**Settings → Advanced**), then create a token under **Keys & Tokens → API
+   tokens** with the **deploy** permission.
+2. On the machine that publishes, store the token, readable by you only:
+   ```bash
+   mkdir -p ~/.config/42roadmap
+   (umask 077; cat > ~/.config/42roadmap/coolify-token)   # paste the token, then Ctrl-D
+   ```
+3. Write `~/.config/42roadmap/publish.env`:
+   ```bash
+   COOLIFY_URL=http://localhost:8000          # Coolify on this machine
+   COOLIFY_APP_UUID=<the application's uuid>  # in its Coolify URL, after /application/
+   SITE_URL=https://roadmap.example.org
+   ```
+4. Check it without pushing or deploying: `scripts/publish.sh --check`.
+
+The script refuses to run with uncommitted changes or a token file others can read, and it never prints the
+token. `--skip-tests` skips the tests (the front-end tests need Node; without it, only the Python tests run).
+
 ## 8. Restoring from a backup
 
 1. Stop the application in Coolify.

@@ -47,7 +47,7 @@ function renderStats(app) {
       : stat("Deadline", "none", "", "optional · set one to see the pace needed"))
     + stat("Total effort", fmt(R.totalHours) + "h", "", `≈ ${(R.totalHours / Math.max(hw, 0.1) / 4.345).toFixed(1)} mo at ${esc(hw)} h/wk`)
     + stat("At your pace", "≈ " + mlabelM(ef.estM), dl == null ? "" : ef.estOk ? "ok" : "bad",
-      dl == null ? "estimate · worked back to back" : `estimate · ${ef.estOk ? (dl - ef.estM) + " mo before" : (ef.estM - dl) + " mo after"} deadline`,
+      dl == null ? "worked back to back" : `${ef.estOk ? (dl - ef.estM) + " mo before" : (ef.estM - dl) + " mo after"} deadline`,
       "total hours ÷ hours per week, worked back to back from the start month. A stat only: it never sets a project's date.")
     + (dl != null ? stat("Pace needed", ef.pace.toFixed(1) + " h/wk", ef.paceOk ? "ok" : "bad", ef.paceOk ? "your effort covers it" : `+${(ef.pace - hw).toFixed(1)} h/wk vs now`)
       : stat("Pace needed", "—", "", "set a deadline to see it"))
