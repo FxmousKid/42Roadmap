@@ -1,4 +1,4 @@
-// The landing page: what the app does, the required consent to read the student's public 42 data (the login
+// The landing page: one card with the required consent to read the student's public 42 data (the sign-in
 // button stays disabled until it's ticked), a link to the privacy page, and a dev login on localhost only.
 // Login failures (cancelled, not a 42cursus student, 42 unavailable) are explained by the server's own pages.
 

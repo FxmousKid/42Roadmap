@@ -40,7 +40,7 @@ DATA_RE = re.compile(r"^/data/([A-Za-z0-9_-]+\.json)$")
 PAGES = {"/": "index.html", "/privacy": "privacy.html"}
 ADMIN_ONLY = "admin.html"                                       # served through /admin only
 CONTACT_PLACEHOLDER = b"{{ROADMAP_CONTACT}}"
-FOOTER = ('<footer class="foot">42Roadmap · for 42 students · unofficial, not affiliated with 42 · '
+FOOTER = ('<footer class="foot">Unofficial, not affiliated with 42 · '
           f'<a href="/privacy">Privacy</a> · <a href="{config.REPO_URL}" rel="noopener">GitHub</a></footer>')
 
 
@@ -186,7 +186,7 @@ class App:
     def session(self, req):
         sess = auth.read_session(self, req.cookies)
         if sess is None:
-            raise HttpError(401, "not_signed_in", "Log in with 42 first.")
+            raise HttpError(401, "not_signed_in", "Sign in with 42 first.")
         return sess
 
     def load(self, sess):

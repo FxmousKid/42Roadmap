@@ -8,7 +8,7 @@ from server import app, config
 
 WEB = os.path.join(config.ROOT, "web")
 PAGES = ("index.html", "privacy.html", "admin.html")
-FOOTER_LINE = "42Roadmap · for 42 students · unofficial, not affiliated with 42"
+FOOTER_LINE = "Unofficial, not affiliated with 42"
 ROUTES = {"/", "/privacy", "/admin", "/api/export", "/auth/dev"}     # local links that aren't files in web/
 
 

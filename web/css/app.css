@@ -13,21 +13,14 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:14px/1.5 var(--sans);padding:22px 22px 40px;min-height:100vh;
-  background:
-    radial-gradient(1100px 520px at 0% -8%, rgba(106,168,255,.14), transparent 62%),
-    radial-gradient(900px 480px at 100% -4%, rgba(178,140,255,.10), transparent 60%),
-    var(--bg);}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
-  background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1.2px);background-size:24px 24px;
-  -webkit-mask-image:linear-gradient(to bottom,#000 0,transparent 75%);mask-image:linear-gradient(to bottom,#000 0,transparent 75%)}
+body{margin:0;color:var(--ink);font:14px/1.5 var(--sans);padding:22px 22px 40px;min-height:100vh;background:var(--bg)}
 .wrap{max-width:1480px;margin:0 auto}
 a{color:inherit}
 code{font:12px var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 4px}
 h2{font:600 11px/1 var(--mono);text-transform:uppercase;letter-spacing:1.4px;color:var(--mut);margin:0;display:flex;align-items:center;gap:10px}
 h2 .hint{font:500 12px var(--sans);text-transform:none;letter-spacing:0;color:var(--dim)}
 .sec-h{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:30px 0 12px}
-.panel{background:linear-gradient(180deg,rgba(255,255,255,.018),transparent 40%),var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 input[type=number],input[type=text],input[type=month],select{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);
   border-radius:8px;padding:6px 9px;font:inherit;width:92px;color-scheme:dark}
 input[type=month]{width:140px}
@@ -61,8 +54,7 @@ input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;margin:3p
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:22px;align-items:end}
 @media(max-width:980px){.hero{grid-template-columns:1fr}}
 .eyebrow{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:1.6px;color:var(--accent);margin-bottom:6px}
-h1{font:800 44px/1.02 var(--display);letter-spacing:-1.2px;margin:0;
-  background:linear-gradient(92deg,#fff 0%,#dbe7ff 45%,#b9c7ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font:800 44px/1.02 var(--display);letter-spacing:-1.2px;margin:0;color:var(--ink)}
 .trackline{margin:8px 0 16px;font-size:15px;color:var(--mut)}
 .trackline i{font-style:normal;color:var(--dim);margin:0 6px}
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.25)}
@@ -237,11 +229,22 @@ input.dt{width:136px;padding:4px 6px}
 .check input:disabled + span{opacity:.5}
 
 /* ---------- landing ---------- */
-.landing{max-width:720px;margin:7vh auto 0}
-.landing .lead{color:var(--mut);font-size:16px;margin:12px 0 0}
-.landing .lead:first-of-type{margin-top:18px}
-.landing .consent{margin-top:26px}
-.landing .consent .btn:not(.sm){padding:10px 18px}
+/* One small card, nothing else: no header, the footer pinned to the bottom. */
+.wrap:has(> #landing:not([hidden])){min-height:calc(100vh - 62px);display:flex;flex-direction:column}
+.wrap:has(> #landing:not([hidden])) > .topbar{display:none}
+.wrap:has(> #landing:not([hidden])) > .foot{margin-top:auto;border-top:none}
+.landing{width:100%;max-width:360px;margin:14vh auto 0}
+.landing .login{padding:22px 22px 20px;border-radius:10px}
+.landing h1{font:700 22px/1.2 var(--sans);letter-spacing:-.2px}
+.landing .login > p{color:var(--mut);margin:4px 0 16px}
+.landing .check{margin:0 0 14px;font-size:13px;color:var(--mut);align-items:center}
+.landing .check input{margin:0}
+.landing .check > span{display:block}
+.landing .check a{color:var(--ink)}
+.btn.signin{display:block;width:100%;padding:9px 14px;border-radius:7px;background:var(--panel3);color:var(--ink);border:1px solid var(--line2);font-weight:600}
+.btn.signin:not(:disabled):hover{border-color:var(--mut)}
+.landing #devLogin{margin-top:10px}
+.landing .msg{text-align:center}
 
 /* ---------- wizard ---------- */
 .wizard{max-width:960px;margin:2vh auto 0}

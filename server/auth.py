@@ -86,7 +86,7 @@ def begin_login(app, query, headers):
     """GET /auth/42: needs the read consent, given on the landing page; returns (42 authorize URL, rm_oauth cookie)."""
     if query.get("read_consent") != "1" or not started_here(app.cfg, headers):
         raise LoginError(400, "Consent needed", "Logging in starts on the home page: tick the box that lets "
-                                                 "42Roadmap read your public 42 data, then press Log in with 42.")
+                                                 "42Roadmap read your public 42 data, then press Sign in with 42.")
     if not app.ft.configured:
         raise LoginError(503, "Temporarily unavailable", "Logging in with 42 is not configured on this server.")
     state = secrets.token_urlsafe(32)

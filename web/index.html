@@ -32,15 +32,12 @@
 
   <!-- landing: shown to anyone not signed in -->
   <section id="landing" class="landing" hidden>
-    <div class="eyebrow">For 42cursus students</div>
-    <h1>Plan your road to an RNCP title</h1>
-    <p class="lead">Pick your projects, see your level and RNCP progress.</p>
-    <div class="panel consent">
-      <label class="check"><input type="checkbox" id="readConsent"><span><b>Read my public 42 data to build my roadmap</b><span class="meta">Required to log in. What is read, what is kept and why: <a href="/privacy">privacy</a>.</span></span></label>
-      <div class="row">
-        <button class="btn" id="loginBtn" disabled>Log in with 42</button>
-        <a class="btn ghost sm" id="devLogin" href="/auth/dev?login=dev-student" hidden>Dev login</a>
-      </div>
+    <div class="panel login">
+      <h1>42Roadmap</h1>
+      <p>Plan your projects toward an RNCP title.</p>
+      <label class="check"><input type="checkbox" id="readConsent"><span>Read my public 42 data (<a href="/privacy">privacy</a>)</span></label>
+      <button class="btn signin" id="loginBtn" disabled>Sign in with 42</button>
+      <a class="btn ghost sm" id="devLogin" href="/auth/dev?login=dev-student" hidden>Dev login</a>
     </div>
     <p class="msg bad" id="landingMsg" hidden></p>
   </section>
@@ -163,7 +160,7 @@
     </div>
   </section>
 
-  <footer class="foot">42Roadmap · for 42 students · unofficial, not affiliated with 42 · <a href="/privacy">Privacy</a> · <a href="https://github.com/FxmousKid/42Roadmap" rel="noopener">GitHub</a></footer>
+  <footer class="foot">Unofficial, not affiliated with 42 · <a href="/privacy">Privacy</a> · <a href="https://github.com/FxmousKid/42Roadmap" rel="noopener">GitHub</a></footer>
 </div>
 
 <!-- settings -->
