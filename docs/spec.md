@@ -240,7 +240,7 @@ No build step, no npm: ES modules served as files, which anyone can read and cha
 | `index.html` | the shell: header, landing, wizard, app and settings sections, footer with the unofficial line |
 | `privacy.html` | the privacy page |
 | `admin.html` | the statistics page, served at `/admin` to admins only |
-| `favicon.svg` | the site icon |
+| `favicon.svg`, `logo.svg` | the site icon and the header logo, copies of `docs/brand/icon.svg` and `logo-dark.svg` |
 | `css/app.css` | the styling, plus the static document pages (`<main class="doc">`) |
 | `js/main.js` | boot: loads `data/*.json` and `/api/me`, then routes to landing, wizard or app |
 | `js/api.js` | `fetch` wrappers: the `X-Roadmap` header, error codes, 401 → landing |

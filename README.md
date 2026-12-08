@@ -1,4 +1,7 @@
-# 42Roadmap
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+  <img src="docs/brand/logo.svg" alt="42Roadmap" height="48">
+</picture>
 
 A drag-and-drop **roadmap builder** for 42cursus students aiming at an RNCP title. Log in with your 42 account,
 pick the projects you'll do, order them, say how long each will take, what mark you're aiming for and (when
@@ -71,7 +74,7 @@ To try the real 42 login locally, create an app on the intra with the redirect U
 ```
 server/                 the web app (python -m server): config, routes, 42 login, 42 API client,
                         encryption, SQLite storage, statistics, maintenance (purge, backup)
-web/                    the front end: index.html, privacy.html, admin.html, favicon.svg, css/app.css,
+web/                    the front end: index.html, privacy.html, admin.html, favicon.svg, logo.svg, css/app.css,
                         js/*.js (ES modules, no build) and their tests js/*.test.js
 data/projects.json      outer-core projects: name, intra URL, base XP, estimated time, layer, team size
 data/graph_ids.json     Holy Graph slug → 42 project id
@@ -82,7 +85,7 @@ data/level_model.json   the 42calculator level table and coalition factor
 data/common_core.json   Common Core projects (name, base XP) for the History line
 scripts/                gen_catalog.py, gen_rncp.py
 tests/                  Python tests (unittest) and the fake dev student; the 42 API is always mocked
-docs/                   spec, architecture, deploy, RNCP rules, level model, data sources
+docs/                   spec, architecture, deploy, RNCP rules, level model, data sources, brand (logo)
 ```
 
 ## Configuration
