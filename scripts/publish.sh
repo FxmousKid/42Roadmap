@@ -68,10 +68,13 @@ if command -v flock >/dev/null; then
   flock -n 9 || die "another publish is running"
 fi
 
-# GET or POST on Coolify's API. Prints the body; fails with a readable message on an HTTP error.
+# coolify [-X METHOD] PATH: call Coolify's API (GET by default). Prints the body; fails with a readable
+# message on an HTTP error.
 coolify() {
-  local path=$1 out code body
-  out=$(curl -sS -w '\n%{http_code}' -H @<(printf 'Authorization: Bearer %s\nAccept: application/json\n' \
+  local method=GET path out code body
+  if [ "$1" = -X ]; then method=$2; shift 2; fi
+  path=$1
+  out=$(curl -sS -X "$method" -w '\n%{http_code}' -H @<(printf 'Authorization: Bearer %s\nAccept: application/json\n' \
         "$(tr -d '\r\n' <"$COOLIFY_TOKEN_FILE")") "$COOLIFY_URL/api/v1$path") \
     || die "can't reach Coolify at $COOLIFY_URL"
   code=${out##*$'\n'}
@@ -135,7 +138,7 @@ git fetch -q origin "$BRANCH"
 [ "$(git rev-parse "origin/$BRANCH")" = "$commit" ] || die "origin/$BRANCH is not at ${commit:0:7} after the push"
 
 step "deploy ${commit:0:7}"
-queued=$(coolify "/deploy?uuid=$COOLIFY_APP_UUID&force=false")
+queued=$(coolify -X POST "/deploy?uuid=$COOLIFY_APP_UUID&force=false")
 deployment=$(printf '%s' "$queued" | json deployments.0.deployment_uuid)
 [ -n "$deployment" ] || die "Coolify didn't return a deployment id"
 echo "deployment $deployment"
