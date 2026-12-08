@@ -16,14 +16,11 @@ export function renderSummary(app) {
 
 function renderHeader({S, rules, title}) {
   $("title").textContent = title.name;
-  setHTML($("trackLine"), title.tracks.filter(t => !t.common).map(t => `<span class="tcol" data-c="${colOf(t.label)}">${esc(t.label)}</span>`).join("<i>·</i>")
-    + `<i>·</i>level ${title.level} · ${title.events} events`);
   $("rncpSeg").innerHTML = rules.order.map(id => {
     const t = rules.titles[id];
     return `<button class="${id === S.rncp ? "on" : ""}" data-rncp="${esc(id)}" title="${esc(t.tracks_label)} — level ${t.level}, ${t.events} events">${esc(t.name)}`
       + `<small>${esc(t.tracks.filter(x => !x.common).map(x => SHORT(x.label)).join(" · "))}</small></button>`;
   }).join("");
-  $("covTitle").textContent = title.name;
 }
 
 function renderStats(app) {
@@ -32,26 +29,25 @@ function renderStats(app) {
   const ef = effortStats({startMonth: e.startMonth, deadline: S.deadline, hoursPerWeek: hw}, R);
   // gauge: level today → end of plan, against the target
   const top = Math.max(S.target, R.endLevel) * 1.04, pct = v => Math.max(0, Math.min(100, 100 * v / top));
-  setHTML($("gauge"), `<div class="k">Level at the end of this plan</div>
+  setHTML($("gauge"), `<div class="k">End level</div>
     <div class="big ${lvlOk ? "ok" : ""}">${R.endLevel.toFixed(2)}<small>/ ${esc(S.target)}</small></div>
-    <div class="s">${e.startLevel.toFixed(2)} today → ${R.endLevel.toFixed(2)} · ${lvlOk ? `<span class="ok">target reached ✓</span>`
-      : `<span class="warn">${(S.target - R.endLevel).toFixed(2)} levels short (${fmt(app.lv.xpAt(S.target) - app.lv.xpAt(R.endLevel))} XP)</span>`}</div>
+    <div class="s">${lvlOk ? `<span class="ok">target reached ✓</span>`
+      : `<span class="warn">${(S.target - R.endLevel).toFixed(2)} short · ${fmt(app.lv.xpAt(S.target) - app.lv.xpAt(R.endLevel))} XP</span>`}</div>
     <div class="gbar"><div class="fill" data-l="${pct(e.startLevel)}" data-w="${pct(R.endLevel) - pct(e.startLevel)}"></div><div class="now" data-w="${pct(e.startLevel)}"></div><div class="tick" data-l="${pct(S.target)}" title="target ${esc(S.target)}"></div></div>
     <div class="gscale"><span>0</span><span>today ${e.startLevel.toFixed(2)}</span><span>target ${esc(S.target)}</span></div>`);
   const stat = (k, v, cls, s, t) => `<div class="kpi"${t ? ` title="${esc(t)}"` : ""}><div class="k">${k}</div><div class="v ${cls || ""}">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
   $("statRow").innerHTML =
     stat("Scheduled", `${R.nDated}/${n}`, late ? "bad" : (n && R.nDated === n ? "ok" : ""),
-      late ? `${late} due after the deadline` : R.lastM != null ? `last submit ${mlabelM(R.lastM)}` : "set submit months in the plan",
-      "projects you've given a submit-by month")
+      late ? `${late} after the deadline` : R.lastM != null ? `last ${mlabelM(R.lastM)}` : "")
     + (dl != null ? stat("Deadline", mlabelM(dl), "", `${Math.round(ef.weeksAvail)} weeks from start`)
-      : stat("Deadline", "none", "", "optional · set one to see the pace needed"))
-    + stat("Total effort", fmt(R.totalHours) + "h", "", `≈ ${(R.totalHours / Math.max(hw, 0.1) / 4.345).toFixed(1)} mo at ${esc(hw)} h/wk`)
+      : stat("Deadline", "none"))
+    + stat("Total effort", fmt(R.totalHours) + "h", "", `≈ ${(R.totalHours / Math.max(hw, 0.1) / 4.345).toFixed(1)} mo`)
     + stat("At your pace", "≈ " + mlabelM(ef.estM), dl == null ? "" : ef.estOk ? "ok" : "bad",
-      dl == null ? "worked back to back" : `${ef.estOk ? (dl - ef.estM) + " mo before" : (ef.estM - dl) + " mo after"} deadline`,
-      "total hours ÷ hours per week, worked back to back from the start month. A stat only: it never sets a project's date.")
-    + (dl != null ? stat("Pace needed", ef.pace.toFixed(1) + " h/wk", ef.paceOk ? "ok" : "bad", ef.paceOk ? "your effort covers it" : `+${(ef.pace - hw).toFixed(1)} h/wk vs now`)
-      : stat("Pace needed", "—", "", "set a deadline to see it"))
-    + stat("Events", `${e.events}/${title.events}`, evOk ? "ok" : "warn", evOk ? "✓" : `${title.events - e.events} more · attendance only`);
+      dl == null ? "" : `${ef.estOk ? (dl - ef.estM) + " mo early" : (ef.estM - dl) + " mo late"}`,
+      "total hours ÷ hours per week")
+    + (dl != null ? stat("Pace needed", ef.pace.toFixed(1) + " h/wk", ef.paceOk ? "ok" : "bad", ef.paceOk ? "" : `+${(ef.pace - hw).toFixed(1)} h/wk`)
+      : stat("Pace needed", "—"))
+    + stat("Events", `${e.events}/${title.events}`, evOk ? "ok" : "warn", evOk ? "" : `${title.events - e.events} more`);
 }
 
 function meter(tr, cv) {
@@ -68,12 +64,12 @@ function renderCoverage(app) {
   let h = tracks.filter(t => !t.common).map(t => meter(t, R.cov[t.label])).join("");
   h += `<div class="covsep"></div>` + tracks.filter(t => t.common).map(t => meter(t, R.cov[t.label])).join("");
   h += `<div class="covsep"></div>`;
-  h += `<div class="meter" data-c="#f778ba"><div class="top"><span class="lbl tcol">Events</span><span class="${evOk ? "ok" : "warn"}">${e.events} / ${title.events} ${evOk ? "✓" : "— attendance only"}</span></div>`
+  h += `<div class="meter" data-c="#f778ba"><div class="top"><span class="lbl tcol">Events</span><span class="${evOk ? "ok" : "warn"}">${e.events} / ${title.events} ${evOk ? "✓" : ""}</span></div>`
     + `<div class="bar"><div class="fill" data-w="${Math.min(100, 100 * e.events / title.events)}"></div></div></div>`;
   h += `<div class="meter" data-c="${lvOk ? "#3fb950" : "#e3b341"}"><div class="top"><span class="lbl">Level</span><span class="${lvOk ? "ok" : "warn"}">${R.endLevel.toFixed(2)} / ${esc(S.target)} ${lvOk ? "✓" : ""}</span></div>`
     + `<div class="bar"><div class="fill" data-w="${Math.min(100, 100 * R.endLevel / S.target)}"></div></div></div>`;
   const ok = allMet(title, R, {events: e.events, target: S.target});
-  h += `<div class="covall"><span class="pill ${ok ? "ok" : "bad"}">${ok ? "All " + esc(title.name) + " rules met ✓" : "Not all rules met yet"}</span></div>`;
+  h += `<div class="covall"><span class="pill ${ok ? "ok" : "bad"}">${ok ? "All rules met ✓" : "Not all rules met"}</span></div>`;
   setHTML($("coverage"), h);
 }
 

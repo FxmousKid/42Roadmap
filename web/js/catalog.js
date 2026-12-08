@@ -1,5 +1,5 @@
 // "Add a project": the card grid of every outer-core project, one tab per rule of the chosen title plus
-// "Counts for nothing", a search box, and the add button. A project validated at 125 can't be added; one
+// "Level only", a search box, and the add button. A project validated at 125 can't be added; one
 // validated lower adds as a resubmission and its card shows the exact XP it would gain.
 //
 // app gives: S, title, tracks, catalog, bySlug, done, wip, lv, render().
@@ -18,7 +18,7 @@ export function renderCatalog(a) {
   if (bar.dataset.title !== title.id) {   // the tabs follow the chosen title
     bar.dataset.title = title.id;
     if (tab !== "all" && tab !== "none" && !tracks.some(t => t.label === tab)) tab = "all";
-    bar.innerHTML = [["all", "All"]].concat(tracks.map(t => [t.label, SHORT(t.label)]), [["none", "Counts for nothing"]])
+    bar.innerHTML = [["all", "All"]].concat(tracks.map(t => [t.label, SHORT(t.label)]), [["none", "Level only"]])
       .map(([k, l]) => `<button class="tab ${k === tab ? "on" : ""}" data-f="${esc(k)}">${esc(l)}</button>`).join("");
   }
   const labels = c => tracksOf(c.tags, tracks);
@@ -35,7 +35,7 @@ export function renderCatalog(a) {
     let status = "", btn;
     if (p != null && p >= MAX_MARK) {
       status = `<span class="badge done">done · ${p}</span>`;
-      btn = `<button class="add" disabled title="validated at ${p} — nothing left to gain">✓</button>`;
+      btn = `<button class="add" disabled title="validated at ${p}">✓</button>`;
     } else if (p != null) {
       const plus = lv.earned(c.base_xp, MAX_MARK, false) - lv.earned(c.base_xp, p, false);
       const plusC = lv.earned(c.base_xp, MAX_MARK, true) - lv.earned(c.base_xp, p, false);
@@ -51,7 +51,7 @@ export function renderCatalog(a) {
       <div class="ch"><div class="nm">${name}
         <div class="meta">${fmt(c.base_xp)} XP${c.hours != null ? " · ~" + c.hours + "h" : ""} · ${c.solo ? "solo" : esc(c.members)}</div></div>${btn}</div>
       ${status ? `<div>${status}</div>` : ""}
-      <div>${t.length ? t.map(tr => chip(tr, rel(c.tags, tr))).join("") : `<span class="meta">no ${esc(title.name)} rule · level only</span>`}</div>
+      <div>${t.length ? t.map(tr => chip(tr, rel(c.tags, tr))).join("") : `<span class="meta">level only</span>`}</div>
     </div>`;
   }).join("") || `<div class="meta">no matches</div>`);
 }

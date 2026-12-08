@@ -15,131 +15,50 @@
 
   <main class="doc">
     <h1>Privacy</h1>
-    <p>Policy version 2026-12-07.</p>
-    <p>
-      42Roadmap helps 42cursus students plan their way to an RNCP title. It is an unofficial student project, not
-      affiliated with 42. This page says what it reads from your 42 account, what it keeps, why, for how long, and
-      how you stay in control.
-    </p>
+    <p class="meta">Version 2026-12-07 · unofficial student project, not affiliated with 42.</p>
 
-    <h2>What we read</h2>
-    <p>
-      Only after you tick "Read my public 42 data to build my roadmap" and log in with 42. The app asks 42 for the
-      <code>public</code> scope only and reads:
-    </p>
+    <h2>Read from 42</h2>
+    <p>After you tick the box and log in, with the <code>public</code> scope only:</p>
     <ul>
-      <li>your 42 id, login and campus;</li>
-      <li>your 42cursus level, start and end dates, and whether you are an alumnus;</li>
-      <li>your 42cursus projects: name, status, final mark and date;</li>
-      <li>the number of events you registered for.</li>
+      <li>42 id, login, campus;</li>
+      <li>42cursus level, start and end dates, alumni status;</li>
+      <li>42cursus projects: name, status, mark, date;</li>
+      <li>number of events.</li>
     </ul>
-    <p>
-      Your email, names, picture, phone number and everything else on your profile are never stored. Your 42 access
-      token is used once during login, then dropped.
-    </p>
+    <p>Never stored: email, names, picture, phone. The 42 token is dropped after login.</p>
 
     <h2>Why</h2>
     <ul>
-      <li>To build your roadmap: your level, the projects you already validated and your marks are the starting
-        point of every calculation.</li>
-      <li>To check that you are a 42cursus student or alumnus, as 42's API terms require.</li>
-      <li>If you choose to save: so your plans follow you between devices and returning visits don't need to ask
-        42 again.</li>
-      <li>If you choose statistics: to see which titles and projects students plan, in totals only.</li>
+      <li>To compute your roadmap.</li>
+      <li>To check you are a 42cursus student or alumnus (42's API terms).</li>
+      <li>With saving on: to keep your plans across devices.</li>
+      <li>With statistics on: totals of planned titles and projects.</li>
     </ul>
 
-    <h2>What we keep, and only with your consent</h2>
+    <h2>Kept</h2>
     <table>
-      <thead>
-        <tr><th>Your choice</th><th>What is kept</th><th>Where</th></tr>
-      </thead>
+      <thead><tr><th>When</th><th>What</th><th>Where</th></tr></thead>
       <tbody>
-        <tr>
-          <td>Any choice</td>
-          <td>A record of each consent you give or withdraw: which one, yes or no, the policy version and the date.
-            It is keyed by a pseudonym derived from your 42 id, with no login and no 42 data. 42's API terms require
-            this proof of consent.</td>
-          <td>Server</td>
-        </tr>
-        <tr>
-          <td>"Save my roadmap and my 42 data on this server" (off by default)</td>
-          <td>Your login and campus, a copy of the 42 data listed above, your plans and their history (up to 200
-            versions per plan), and when you first and last logged in.</td>
-          <td>Server, encrypted</td>
-        </tr>
-        <tr>
-          <td>"Let my roadmap count in anonymous statistics" (off by default, needs saving)</td>
-          <td>A snapshot of your main plan (or, without one, your latest saved plan): chosen title, planned projects
-            and target marks, level, validated projects and campus. No login. Admins of this app see totals
-            only.</td>
-          <td>Server, encrypted</td>
-        </tr>
-        <tr>
-          <td>Saving off</td>
-          <td>Your 42 data stays in the server's memory while you are logged in, and is lost on logout or restart.
-            Your plan, never your 42 data, is kept in your browser's local storage.</td>
-          <td>Memory and your browser</td>
-        </tr>
+        <tr><td>Always</td><td>Each consent given or withdrawn, with the policy version and date, under a pseudonym (required by 42).</td><td>Server</td></tr>
+        <tr><td>Saving on</td><td>Login, campus, your 42 data, your plans and up to 200 versions each, first and last login.</td><td>Server, encrypted</td></tr>
+        <tr><td>Statistics on</td><td>A snapshot of your main plan: title, projects, marks, level, campus. No login. Admins see totals only.</td><td>Server, encrypted</td></tr>
+        <tr><td>Saving off</td><td>Your 42 data until logout or restart. Your plan in your browser.</td><td>Memory, browser</td></tr>
       </tbody>
     </table>
-    <p>
-      Two cookies keep you logged in: <code>rm_session</code> (signed, 30 days) and <code>rm_oauth</code> (during
-      login only, 10 minutes). There are no ads, no trackers and no third-party analytics.
-    </p>
+    <p>Cookies: <code>rm_session</code> (login, 30 days), <code>rm_oauth</code> (during login, 10 minutes). No ads, trackers or analytics.</p>
 
-    <h2>How it is protected</h2>
+    <h2>Protection and retention</h2>
     <ul>
-      <li>Every stored record is encrypted at rest (AES-256-GCM), and every connection uses HTTPS.</li>
-      <li>Your data is never shared, sold or published. Statistics are only shown, as totals, to the app's
-        admins, and never outside the app.</li>
-      <li>Every page except this one and the landing page needs a 42 login.</li>
-      <li>A daily backup, encrypted like the database, is kept for 7 days.</li>
+      <li>Encrypted at rest (AES-256-GCM), HTTPS only. Never shared or sold.</li>
+      <li>Saved data is deleted after 24 months without login; consent records 24 months after the last one if you never saved.</li>
+      <li>Daily encrypted backups, kept 7 days. Deleted data is overwritten and leaves backups within 7 days; deletions are logged 8 days (pseudonym and date) so a restore can't bring them back.</li>
     </ul>
 
-    <h2>How long</h2>
-    <ul>
-      <li>Saved data stays until you delete it, or until 24 months pass without you logging in. Then it is deleted
-        automatically.</li>
-      <li>Consent records are deleted with your account, or 24 months after your last consent if you never saved.</li>
-      <li>Deleted data is overwritten in the database, not just marked as free space, and leaves the backups
-        within 7 days.</li>
-      <li>If the database ever has to be restored from a backup, what you deleted after that backup is deleted
-        again before the site reopens. For this, each deletion is noted for 8 days, with a pseudonym and a date
-        only.</li>
-    </ul>
-
-    <h2>Your rights and how to use them</h2>
-    <p>Everything is in <strong>Settings</strong>, once you are logged in:</p>
-    <ul>
-      <li><strong>Download my data</strong>: everything stored about you, decrypted, as one JSON file.</li>
-      <li><strong>Delete everything</strong>: removes every record about you, consent records included, and logs you
-        out.</li>
-      <li><strong>Refresh from 42</strong>: replaces the saved copy of your 42 data with what 42 shows now.</li>
-      <li>Change either consent at any time, as below.</li>
-    </ul>
-
-    <h2>Withdrawing a consent</h2>
-    <ul>
-      <li><strong>Reading your 42 data:</strong> 42 is only read while you use the app: at login, when you press
-        Refresh from 42, or when you open the app and your saved copy is more than a day old. Log out to stop, and
-        use Delete everything to remove what is kept.</li>
-      <li><strong>Saving:</strong> untick it in Settings. Your plans, their history, the copy of your 42 data and
-        any statistics snapshot are deleted from the server, and your current plan moves to your browser.</li>
-      <li><strong>Statistics:</strong> untick it in Settings. Your snapshot is deleted.</li>
-    </ul>
-
-    <h2>42's side</h2>
-    <p>
-      The data comes from 42's API. 42 keeps its own copy under its own privacy policy, which this page doesn't
-      cover. 42Roadmap only ever reads from 42: it never submits, subscribes or changes anything there.
-    </p>
+    <h2>Your rights</h2>
+    <p>In <strong>Settings</strong>: download your data, delete everything, refresh from 42, untick saving (deletes the server copy) or statistics (deletes the snapshot). 42 is only read when you log in, refresh, or open the app with a copy older than a day. 42Roadmap never writes to 42; 42's own copy falls under its policy.</p>
 
     <h2>Contact</h2>
-    <p>Questions or requests: <strong>{{ROADMAP_CONTACT}}</strong></p>
-    <p>
-      If that is the project's GitHub issues page, keep in mind that issues are public: don't post personal data
-      there, ask for a private contact instead.
-    </p>
+    <p><strong>{{ROADMAP_CONTACT}}</strong> · GitHub issues are public: don't post personal data there.</p>
   </main>
 
   <footer class="foot">Unofficial, not affiliated with 42 · <a href="/privacy">Privacy</a> · <a href="https://github.com/FxmousKid/42Roadmap" rel="noopener">GitHub</a></footer>

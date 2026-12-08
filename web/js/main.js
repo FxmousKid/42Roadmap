@@ -89,8 +89,8 @@ function setMe(me) {
 
 function dataLine(refreshing = false) {
   const el = $("dataLine");
-  el.textContent = `Your 42 data: read ${fmtWhen(app.me.fetched_at)}` + (refreshing ? " · refreshing…" : "");
-  el.title = "your level, validated projects and events, as read from 42. Settings → Refresh from 42 reads them again.";
+  el.textContent = `42 data · ${fmtWhen(app.me.fetched_at)}` + (refreshing ? " · refreshing…" : "");
+  el.title = "Refresh in Settings";
 }
 
 /** Read the student's 42 data again (POST /api/me/refresh) and redraw. Throws the ApiError (e.g. cooldown). */
@@ -113,7 +113,7 @@ function signedOut(code) {
 }
 
 function failed(e) {
-  $("loadingMsg").textContent = `Something went wrong: ${e.message}. Reload the page to try again.`;
+  $("loadingMsg").textContent = `Error: ${e.message}. Reload to retry.`;
   show("loading");
 }
 

@@ -251,7 +251,7 @@ No build step, no npm: ES modules served as files, which anyone can read and cha
 | `js/plan.js` | the plan table: drag rows, mark / coalition / hours / submit month, sort by month, the category filter pills, the remove-impact tooltip, intra links |
 | `js/catalog.js` | the card grid with one tab per rule, search, add, and resubmission gains |
 | `js/summary.js` | the header, level gauge, KPIs, coverage meters and the effort fields |
-| `js/landing.js`, `js/wizard.js`, `js/settings.js` | the new screens. Settings has: consents, Refresh from 42, Download my data, Import / Export plan, Delete everything, Log out. |
+| `js/landing.js`, `js/wizard.js`, `js/settings.js` | the new screens. Settings has: consents, Refresh from 42, Download my data, Delete everything, Log out (Import / Export sit above the plan). |
 | `js/admin.js` | the statistics tables of `admin.html` |
 | `js/util.js` | shared DOM, date and formatting helpers |
 | `js/*.test.js` | `node --test 'web/js/*.test.js'` tests for `levels.js`, `coverage.js` and `store.js` |

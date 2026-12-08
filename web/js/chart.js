@@ -89,8 +89,7 @@ export function renderChart(a) {
     const bx = calR + gap / 2;
     band = `<rect x="${bx}" y="${pt}" width="${W - pr - bx}" height="${H - pt - pb}" fill="#8b949e" opacity=".05"/>`
       + `<line x1="${bx}" y1="${pt}" x2="${bx}" y2="${H - pb}" stroke="#39414d" stroke-dasharray="3 3"/>`
-      + `<text x="${bx + 6}" y="${pt - 9}" fill="#9aa7b4">not scheduled · ${uSteps.length}</text>`
-      + `<text x="${(bx + W - pr) / 2}" y="${H - pb + 16}" text-anchor="middle">no submit month yet</text>`;
+      + `<text x="${bx + 6}" y="${pt - 9}" fill="#9aa7b4">not scheduled · ${uSteps.length}</text>`;
   }
   let past = "";
   if (hpts.length) {
@@ -167,9 +166,8 @@ export function renderChart(a) {
   $("histBtn").classList.toggle("on", !!app.ui.showHistory);
   $("histLbl").textContent = app.ui.showHistory ? "Hide history" : `History · ${app.history.length}`;
   setHTML($("legend"), app.tracks.map(t => `<span><i data-c="${colOf(t.label)}"></i>${esc(SHORT(t.label))}</span>`).join("")
-    + `<span><i class="ring"></i>coalition bonus</span><span><i class="hollow"></i>no submit month yet</span>`
-    + (app.ui.showHistory ? `<span><i class="hist"></i>validated (levels approximate)</span>` : "")
-    + `<span class="hint">hover a dot for details · click to jump to its row · pinch or ctrl/⌘-scroll to zoom${ZOOM ? " · drag to pan · double-click to reset" : ""}</span>`);
+    + `<span><i class="ring"></i>coalition bonus</span><span><i class="hollow"></i>not scheduled</span>`
+    + (app.ui.showHistory ? `<span><i class="hist"></i>validated</span>` : ""));
 }
 
 // ---------- hover cards ----------
@@ -183,7 +181,7 @@ function nodeTip(i) {
     + `<span class="tt-b ${row.bonus ? "on" : ""}">${row.bonus ? "★ Coalition bonus ON (+4.2%)" : "No coalition bonus"}</span>`
     + (s.m != null
       ? `<div>Submit by <b>${mlabelM(s.m)}</b>${s.late ? ' — <span class="bad">after the deadline</span>' : ""}</div>`
-      : `<div class="warn">No submit month yet — set one in the plan</div>`)
+      : `<div class="warn">No submit month</div>`)
     + `<div>Level <b>${s.prevLevel.toFixed(2)} → ${s.level.toFixed(2)}</b> (+${(s.level - s.prevLevel).toFixed(2)})</div>`
     + (prev != null
       ? `<div>Resubmission <b>${prev} → ${esc(row.mark)}</b>: +${fmt(s.xp)} XP (only the difference) · ~${esc(row.hours)}h</div>`
@@ -197,9 +195,8 @@ function histTip(i) {
   return `<div class="tt-h">${esc(h.name)}</div>`
     + `<span class="tt-b">${h.core === "outer" ? "Outer core" : "Common Core"} · validated</span>`
     + `<div>${esc(dlabel(h.date))} · mark <b>${esc(h.mark)}</b></div>`
-    + `<div>${p.xp > 0 ? `+${fmt(p.xp)} XP · level ≈ ${p.prev.toFixed(2)} → ${p.lv.toFixed(2)}` : "no XP of its own (part of a module set or an exam)"}</div>`
-    + (tr.length ? `<div class="mt4">${tr.map(t => chip(t, rel(c.tags, t))).join("")}</div>` : "")
-    + `<div class="meta mt4">past levels are approximate: 42 has re-weighted some projects since</div>`;
+    + `<div>${p.xp > 0 ? `+${fmt(p.xp)} XP · level ≈ ${p.prev.toFixed(2)} → ${p.lv.toFixed(2)}` : "no XP"}</div>`
+    + (tr.length ? `<div class="mt4">${tr.map(t => chip(t, rel(c.tags, t))).join("")}</div>` : "");
 }
 
 // ---------- wiring (once) ----------

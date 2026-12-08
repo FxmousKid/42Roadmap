@@ -1,5 +1,4 @@
-// Settings: the two consents (and what unticking deletes), Refresh from 42, Download my data, Import / Export
-// plan, Delete everything, Log out.
+// Settings: the two consents, Refresh from 42, Download my data, Delete everything, Log out.
 //
 // app gives: me, store, refresh(), exportPlan().
 
@@ -39,8 +38,7 @@ async function setConsent(app, save, stats) {
       await app.store.setServer(save);
       await refreshLists(app);
     }
-    msg.textContent = !save ? "Your plan is now kept in this browser only. The server copy was deleted."
-      : stats ? "Saved on this server and counted in the statistics." : "Saved on this server.";
+    msg.textContent = !save ? "Server copy deleted. Plan kept in this browser." : "Saved.";
   } catch (e) {
     if (e.status !== 401) msg.textContent = `Not changed: ${e.message}`;
   }
@@ -55,7 +53,7 @@ export function initSettings(app) {
 
   $("setSave").addEventListener("change", e => {
     const on = e.target.checked;
-    if (!on && !confirm("Stop saving on the server?\n\nThis deletes your saved plans, their history, the copy of your 42 data and your statistics snapshot from the server. Your current plan stays in this browser.")) {
+    if (!on && !confirm("Delete your plans and 42 data from the server? This browser keeps the current plan.")) {
       e.target.checked = true;
       return;
     }
@@ -72,17 +70,14 @@ export function initSettings(app) {
       msg.textContent = "up to date";
       renderSettings(app);
     } catch (e) {
-      msg.textContent = e.code === "cooldown" ? "read less than a minute ago, try again shortly" : e.status === 401 ? "" : `failed: ${e.message}`;
+      msg.textContent = e.code === "cooldown" ? "try again in a minute" : e.status === 401 ? "" : `failed: ${e.message}`;
     } finally {
       btn.disabled = false;
     }
   });
 
-  $("setExport").addEventListener("click", () => app.exportPlan());
-  $("setImport").addEventListener("click", () => $("importFile").click());
-
   $("deleteAllBtn").addEventListener("click", async () => {
-    if (!confirm("Delete everything?\n\nThis removes every record about you on this server (plans, history, your 42 data, statistics, consent records) and this browser's copy of your plan, then logs you out. It can't be undone.")) return;
+    if (!confirm("Delete everything about you and log out? This can't be undone.")) return;
     app.store.cancel();
     try {
       await api.del("/api/me");

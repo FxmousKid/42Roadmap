@@ -25,14 +25,14 @@ export function renderFilters(a) {
   const labelsOf = r => tracksOf(tagsOf(r.slug), tracks).map(x => x.label);
   const count = f => S.rows.filter(r => { const t = labelsOf(r); return f === "__none" ? t.length === 0 : t.includes(f); }).length;
   const shown = S.rows.filter(r => matches(app, r)).length;
-  const F = tracks.map(t => [t.label, SHORT(t.label), colOf(t.label)]).concat([["__none", "Counts for nothing", GREY]]);
-  setHTML($("filters"), `<span class="flabel">Filter your plan</span>`
+  const F = tracks.map(t => [t.label, SHORT(t.label), colOf(t.label)]).concat([["__none", "Level only", GREY]]);
+  setHTML($("filters"), `<span class="flabel">Filter</span>`
     + `<button class="fpill ${ui.filters.length ? "" : "on"}" data-filter="__all" data-c="#6aa8ff">All <span class="cnt">${S.rows.length}</span></button>`
     + F.map(([k, l, c]) => {
       const n = count(k);
       return `<button class="fpill ${ui.filters.includes(k) ? "on" : ""} ${n ? "" : "empty"}" data-filter="${esc(k)}" data-c="${c}"><span class="dot"></span>${esc(l)} <span class="cnt">${n}</span></button>`;
     }).join("")
-    + (ui.filters.length ? `<span class="shown">showing ${shown} of ${S.rows.length} — chart dims the rest; totals still count the whole plan</span>` : ""));
+    + (ui.filters.length ? `<span class="shown">${shown} of ${S.rows.length} shown</span>` : ""));
 }
 
 function subHTML(row) {
@@ -43,7 +43,7 @@ function subHTML(row) {
 function tagCell(slug) {
   const tags = tagsOf(slug), t = tracksOf(tags, app.tracks);
   return t.length ? t.map(tr => chip(tr, rel(tags, tr))).join("")
-    : `<span class="meta" title="GCC doesn't count this project for any ${esc(app.title.name)} rule — it only adds level">no ${esc(app.title.name)} rule</span>`;
+    : `<span class="meta" >level only</span>`;
 }
 function rowHTML(row) {
   const c = app.bySlug[row.slug], p = prevMark(app.done, row.slug);
@@ -51,7 +51,7 @@ function rowHTML(row) {
     : `<span class="pname">${esc(c.name)}</span>`;
   const badge = p != null ? `<span class="badge rs" title="already validated at ${p} — only the XP above ${p} counts">resubmit · was ${p}</span>`
     : app.wip.has(row.slug) ? `<span class="badge wip">in progress</span>` : "";
-  const meta = [fmt(c.base_xp) + " XP base"].concat(c.hours != null ? [`~${c.hours}h nominal`] : []).join(" · ");
+  const meta = [fmt(c.base_xp) + " XP"].concat(c.hours != null ? [`~${c.hours}h`] : []).join(" · ");
   return `<tr data-id="${row.id}">
     <td class="dragcell"><span class="drag" draggable="true" data-id="${row.id}" title="drag to reorder">⠿</span></td>
     <td class="pcell"><div class="pline">${link}</div><div class="meta">${badge}${meta}</div></td>
@@ -95,7 +95,7 @@ export function renderPlan(a) {
   const have = [...b.children].map(tr => tr.dataset.id).join(), want = S.rows.map(r => r.id).join();
   if (have !== want) b.innerHTML = S.rows.map(rowHTML).join("");   // structure changed: rebuild
   S.rows.forEach((row, i) => updateRow(b.children[i], row));        // otherwise update in place (keeps focus while typing)
-  $("planCount").textContent = `${S.rows.length} projects · ${fmt(R.totalHours)}h`;
+  $("planCount").textContent = `${S.rows.length} project${S.rows.length === 1 ? "" : "s"} · ${fmt(R.totalHours)}h`;
   $("sortBtn").hidden = !S.rows.some((r, i) => R.steps[i].row !== r);
   $("planEmpty").hidden = S.rows.length > 0;
 }
@@ -115,14 +115,14 @@ export function jumpTo(a, row) {
 function removalTip(id) {
   const imp = removeImpact(app.ctx(), app.S.rows, id);
   if (!imp) return "";
-  const {row, now, without: w} = imp, c = app.bySlug[row.slug], target = app.S.target, name = esc(app.title.name);
+  const {row, now, without: w} = imp, c = app.bySlug[row.slug], target = app.S.target;
   let h = `<div class="tt-h">Remove ${esc(c.name)}?</div>`;
   h += `<div>End level <b>${now.endLevel.toFixed(2)} → ${w.endLevel.toFixed(2)}</b> <span class="bad">(−${(now.endLevel - w.endLevel).toFixed(2)})</span></div>`;
   if (now.endLevel >= target && w.endLevel < target) h += `<div class="bad">⚠ drops you below the level-${esc(target)} target</div>`;
   else if (w.endLevel >= target) h += `<div class="ok">✓ still reaches level ${esc(target)}</div>`;
   else h += `<div class="warn">already short of level ${esc(target)}</div>`;
   h += `<div class="sep"></div>`;
-  if (!imp.tracks.length) h += `<div class="meta">Counts toward no ${name} rule — only XP/level.</div>`;
+  if (!imp.tracks.length) h += `<div class="meta">Level only.</div>`;
   imp.tracks.forEach(({tr: t, before: a, after: b, okBefore, okAfter}) => {
     const parts = `${a.proj}→${b.proj} of ${t.proj} proj` + (t.xp != null ? ` · ${fmt(a.xp)}→${fmt(b.xp)} of ${fmt(t.xp)} XP` : "");
     if (okBefore && !okAfter) h += `<div class="bad">⚠ puts <b>${esc(SHORT(t.label))}</b> under quota — ${parts}</div>`;
