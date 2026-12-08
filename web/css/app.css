@@ -13,7 +13,11 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:var(--bg)}
-body{margin:0;color:var(--ink);font:14px/1.5 var(--sans);padding:22px 22px 40px;min-height:100vh;background:var(--bg)}
+body{margin:0;color:var(--ink);font:14px/1.5 var(--sans);padding:22px 22px 40px;min-height:100vh}
+/* Background: one dashed route across the page with three milestones, the last one orange (the logo's colour).
+   A fixed layer behind everything; the colour itself is on <html>. data: images are allowed by the CSP. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 900' preserveAspectRatio='xMidYMid slice'%3E%3Cpath d='M-40 820 C 220 780 260 600 420 560 S 700 640 820 470 S 1010 180 1180 200 S 1400 90 1500 60' fill='none' stroke='%23ffffff' stroke-opacity='.16' stroke-width='2' stroke-dasharray='2 12' stroke-linecap='round'/%3E%3Cg fill='%23090c12' stroke='%23ffffff' stroke-opacity='.26' stroke-width='2'%3E%3Ccircle cx='420' cy='560' r='7'/%3E%3Ccircle cx='820' cy='470' r='7'/%3E%3Ccircle cx='1180' cy='200' r='7'/%3E%3C/g%3E%3Ccircle cx='1180' cy='200' r='4' fill='%23ff5a1f' fill-opacity='.8'/%3E%3C/svg%3E") center/cover no-repeat}
 .wrap{max-width:1480px;margin:0 auto}
 a{color:inherit}
 code{font:12px var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:0 4px}
