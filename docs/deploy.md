@@ -121,7 +121,7 @@ talks to Coolify's API directly, so this also works when Coolify isn't reachable
 One-time setup:
 
 1. In Coolify, turn on API access (**Settings → Advanced**), then create a token under **Keys & Tokens → API
-   tokens** with the **deploy** permission.
+   tokens** with the **read** and **deploy** permissions.
 2. On the machine that publishes, store the token, readable by you only:
    ```bash
    mkdir -p ~/.config/42roadmap

@@ -11,7 +11,7 @@
 #   COOLIFY_URL         Coolify's address, default http://localhost:8000 (Coolify on this machine)
 #   COOLIFY_APP_UUID    the application's uuid (in its Coolify URL, after /application/)
 #   SITE_URL            the public site, e.g. https://roadmap.example.org
-#   COOLIFY_TOKEN_FILE  file holding a Coolify API token with the "deploy" permission,
+#   COOLIFY_TOKEN_FILE  file holding a Coolify API token with the "read" and "deploy" permissions,
 #                       default ~/.config/42roadmap/coolify-token (must not be readable by others)
 #   DEPLOY_TIMEOUT      seconds to wait for the deploy, default 900
 #
@@ -79,7 +79,7 @@ coolify() {
   case "$code" in
     2??) printf '%s' "$body" ;;
     401) die "Coolify refused the token (401): check $COOLIFY_TOKEN_FILE" ;;
-    403) die "Coolify said 403: turn on API access (Settings > Advanced) and give the token the deploy permission" ;;
+    403) die "Coolify said 403: turn on API access (Settings > Advanced) and give the token the read and deploy permissions" ;;
     404) die "Coolify said 404 for $path: check COOLIFY_APP_UUID" ;;
     *) die "Coolify said $code for $path: $body" ;;
   esac
@@ -118,7 +118,8 @@ if [ "$SKIP_TESTS" = 0 ]; then
 fi
 
 step "Coolify: $COOLIFY_URL"
-app_name=$(coolify "/applications/$COOLIFY_APP_UUID" | json name)
+app=$(coolify "/applications/$COOLIFY_APP_UUID")
+app_name=$(printf '%s' "$app" | json name)
 echo "token works, application: ${app_name:-?}"
 
 if [ "$CHECK_ONLY" = 1 ]; then
@@ -134,7 +135,8 @@ git fetch -q origin "$BRANCH"
 [ "$(git rev-parse "origin/$BRANCH")" = "$commit" ] || die "origin/$BRANCH is not at ${commit:0:7} after the push"
 
 step "deploy ${commit:0:7}"
-deployment=$(coolify "/deploy?uuid=$COOLIFY_APP_UUID&force=false" | json deployments.0.deployment_uuid)
+queued=$(coolify "/deploy?uuid=$COOLIFY_APP_UUID&force=false")
+deployment=$(printf '%s' "$queued" | json deployments.0.deployment_uuid)
 [ -n "$deployment" ] || die "Coolify didn't return a deployment id"
 echo "deployment $deployment"
 
