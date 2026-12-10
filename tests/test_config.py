@@ -13,7 +13,7 @@ PROD = {"ROADMAP_BASE_URL": "https://roadmap.example.test", "FT_CLIENT_ID": "id"
 
 class ConfigTest(unittest.TestCase):
     def test_policy_version(self):
-        self.assertEqual(config.POLICY_VERSION, "2026-12-07")
+        self.assertEqual(config.POLICY_VERSION, "2026-12-10")
 
     def test_production_needs_every_secret(self):
         for name in ("FT_CLIENT_ID", "FT_CLIENT_SECRET", "ROADMAP_SECRET"):

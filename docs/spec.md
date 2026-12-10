@@ -71,15 +71,19 @@ Its version string is `POLICY_VERSION` in `server/config.py`, which every consen
   background refreshes of a consenting student's public data (`/v2/users/:id/...`), so no user token is ever kept.
   It is cached in memory until 60 s before it expires.
 - **What we read:**
-  - `/v2/me`: id, login, campus. From `cursus_users` (cursus 21): `level`, `begin_at`, `end_at`, `alumni?`. Also its
+  - `/v2/me`: id, login, campus. From `cursus_users` (cursus 21): `level`, `begin_at`, `end_at`, `blackholed_at`, `alumni?`. Also its
     `projects_users` if present.
   - `/v2/users/:id/projects_users?per_page=100`, paginated with the `X-Total` header, unless `/v2/me` already gave
     them and none of them is a retry (`occurrence` > 0) that isn't validated now: `/v2/me` lists projects without
     their `teams`, and only the teams show that an earlier attempt was validated. For each one: project id, slug
     and name, `final_mark`, `status`, `validated?`, `marked_at` or `updated_at`, `cursus_ids`, and the teams'
     `final_mark`, `validated?` and `closed_at` (never their members).
-  - `/v2/users/:id/events_users?per_page=1`: the `X-Total` header is the events count. It is pre-filled and
-    editable, because the API doesn't say whether an event was attended.
+  - `/v2/users/:id/events?per_page=100`, paginated: the events count is the events that have ended and whose
+    `kind` is one GCC counts (piscine, meet_up, conference, exam, challenge, hackathon, other, pedago, event,
+    rush, workshop, partnership, speed_working, meet). The API has no attendance field, so a registration for a
+    past event counts. Only the count is kept.
+  - `blackholed_at` becomes `blackhole` ("YYYY-MM" or null), the wizard's default deadline.
+  - The level is never editable: it is always 42's.
   - **Never stored:** email, names, image, phone, or anything else.
 - **Mapping to the catalog:** by project id first (`data/graph_ids.json`), then by slug.
   - `done[slug] = final_mark` for validated projects. While a validated project is retried, 42 describes the new
@@ -127,7 +131,7 @@ open site ─► signed in? (session cookie, 30 days)
    - pace factor (default 1.0; "your speed against the projects' nominal hours");
    - deadline month (optional);
    - target level;
-   - events attended, pre-filled from the API with a link to https://gcc.42.fr to check.
+   - events attended, pre-filled from the API (past events of the kinds GCC counts).
 
 Then the builder opens with an **empty plan** (decision E1).
 
@@ -175,7 +179,7 @@ associated data `table|uid`.
   consent (API terms 4.2), so it is written for every student, saving or not. It holds the pseudonymous `uid`
   only, never a login or any 42 data. Rows of a student with no `users` row are purged 24 months after their last
   consent.
-- `intra_cache(uid PK, data_enc, fetched_at)`: level, done, in_progress, history, events, campus.
+- `intra_cache(uid PK, data_enc, fetched_at)`: level, blackhole, done, in_progress, history, events, campus.
 - `plans(id PK, uid, name, state_enc, created_at, updated_at, UNIQUE(uid,name))`.
 - `revisions(id PK, plan_id FK ON DELETE CASCADE, state_enc, saved_at)`, at most 200 per plan.
 - `stats_snapshots(skey PK, data_enc, updated_at)`. `skey = HMAC(id_key, "stats:" + 42_id)`, so withdrawing can
@@ -214,7 +218,7 @@ when present, must equal the base URL. Errors are `{"error": code, "message": te
 | `GET /auth/callback?code&state` | Checks state, exchanges the code, `/v2/me`, the cursus check, import (cache-first). Records consents per §5, sets the session, redirects to `next`. |
 | `POST /auth/logout` | clears the session |
 | `GET /auth/dev?login=...` | dev only (see config). Logs in a fake student from `tests/fixtures/dev_student.json`. |
-| `GET /api/me` | `{login, campus, level, done, in_progress, history, events, fetched_at, stale, consents:{save,stats}, first_visit, is_admin, dev}`. `first_visit` is true when the server holds no plan (always, for a student who doesn't save: the client then checks `localStorage`). 401 `not_signed_in`; 401 `reauth` when memory data is gone. |
+| `GET /api/me` | `{login, campus, level, blackhole, done, in_progress, history, events, fetched_at, stale, consents:{save,stats}, first_visit, is_admin, dev}`. `first_visit` is true when the server holds no plan (always, for a student who doesn't save: the client then checks `localStorage`). 401 `not_signed_in`; 401 `reauth` when memory data is gone. |
 | `POST /api/me/refresh` | re-reads 42 with the app token and returns the `/api/me` payload. 429 `cooldown` within 60 s. |
 | `PUT /api/consent` `{save, stats}` | Records consent rows. `save: false` deletes plans, revisions, the cache and stats; the client keeps its plan in `localStorage`. `stats: false` deletes the snapshot. `stats: true` needs `save: true` and writes the snapshot at once. |
 | `GET /api/plans` | list `[{name, updated_at, summary, revisions}]`, `main` first (save consent required, else 403 `consent_required`) |
@@ -317,7 +321,7 @@ is ever written to `localStorage`.
 
 - A suggested cheapest plan (a solver).
 - API project tags replacing the GCC file: checked once the 42 app exists.
-- Confirming that `events_users` counts attended events.
+- Attendance: the API has none, so a no-show at a past event still counts. Compare with GCC.
 - Confirming on the live API how a validated project being retried looks (the mapping above handles both a reset
   and a kept `validated?`).
 - The wizard's final look: it ships plain, reusing the builder's styles.

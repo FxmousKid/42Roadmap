@@ -105,7 +105,7 @@ class ClientTest(unittest.TestCase):
         self.clock.advance(2)
         self.ft.events_count("dev-student")
         self.assertEqual(self.intra.app_tokens, 2)
-        auth = [h.get("Authorization") for _, p, _, h in self.intra.requests if p.endswith("events_users")]
+        auth = [h.get("Authorization") for _, p, _, h in self.intra.requests if p.endswith("/events")]
         self.assertEqual(auth, ["Bearer app-1"] * 3 + ["Bearer app-2"])
 
     def test_revoked_app_token_is_dropped(self):
@@ -116,19 +116,19 @@ class ClientTest(unittest.TestCase):
         self.assertEqual(self.intra.app_tokens, 2)
 
     def test_429_honours_retry_after(self):
-        self.intra.fail("/v2/users/dev-student/events_users", 429, headers={"Retry-After": "3"}, times=2)
+        self.intra.fail("/v2/users/dev-student/events", 429, headers={"Retry-After": "3"}, times=2)
         self.assertEqual(self.ft.events_count("dev-student"), 5)
         self.assertEqual(self.sleep.waits, [3.0, 3.0])
-        self.assertEqual(self.intra.paths().count("/v2/users/dev-student/events_users"), 3)
+        self.assertEqual(self.intra.paths().count("/v2/users/dev-student/events"), 3)
 
     def test_429_retries_at_most_twice(self):
-        self.intra.fail("/v2/users/dev-student/events_users", 429, headers={"Retry-After": "1"}, times=3)
+        self.intra.fail("/v2/users/dev-student/events", 429, headers={"Retry-After": "1"}, times=3)
         with self.assertRaises(ft_api.RateLimited):
             self.ft.events_count("dev-student")
-        self.assertEqual(self.intra.paths().count("/v2/users/dev-student/events_users"), 3)
+        self.assertEqual(self.intra.paths().count("/v2/users/dev-student/events"), 3)
 
     def test_long_retry_after_gives_up_at_once(self):
-        self.intra.fail("/v2/users/dev-student/events_users", 429, headers={"Retry-After": "120"})
+        self.intra.fail("/v2/users/dev-student/events", 429, headers={"Retry-After": "120"})
         with self.assertRaises(ft_api.RateLimited) as ctx:
             self.ft.events_count("dev-student")
         self.assertEqual(ctx.exception.retry_after, 120)
@@ -136,17 +136,17 @@ class ClientTest(unittest.TestCase):
 
     def test_absurd_retry_after(self):
         for value in ("nan", "-5", "Wed, 21 Oct 2026 07:28:00 GMT"):
-            self.intra.fail("/v2/users/dev-student/events_users", 429, headers={"Retry-After": value})
+            self.intra.fail("/v2/users/dev-student/events", 429, headers={"Retry-After": value})
             self.ft.events_count("dev-student")
         self.assertEqual(self.sleep.waits, [1.0, 0.0, 1.0])
         for value in ("inf", "1e400"):
-            self.intra.fail("/v2/users/dev-student/events_users", 429, headers={"Retry-After": value})
+            self.intra.fail("/v2/users/dev-student/events", 429, headers={"Retry-After": value})
             with self.assertRaises(ft_api.RateLimited) as ctx:
                 self.ft.events_count("dev-student")
             self.assertEqual(ctx.exception.retry_after, 3600)
 
     def test_429_without_retry_after_waits_a_second(self):
-        self.intra.fail("/v2/users/dev-student/events_users", 429)
+        self.intra.fail("/v2/users/dev-student/events", 429)
         self.ft.events_count("dev-student")
         self.assertEqual(self.sleep.waits, [1.0])
 
@@ -188,8 +188,8 @@ class ClientTest(unittest.TestCase):
         pages = [q for _, p, q, _ in self.intra.requests if p.endswith("/projects_users")]
         self.assertEqual(pages, [{"per_page": "100", "page": "1"}, {"per_page": "100", "page": "2"}])
         self.assertEqual(profile["done"], {"42cursus-ft_ls": 100, "42cursus-ft_select": 104})
-        events = [q for _, p, q, _ in self.intra.requests if p.endswith("/events_users")]
-        self.assertEqual(events, [{"per_page": "1"}])
+        events = [q for _, p, q, _ in self.intra.requests if p.endswith("/events")]
+        self.assertEqual(events, [{"per_page": "100", "page": "1"}])
 
     def test_projects_from_me_need_no_extra_call(self):
         me = self.ft.me(self.ft.exchange_code("code-dev-student"))
@@ -288,6 +288,21 @@ class MappingTest(unittest.TestCase):
         self.assertEqual({k: p[k] for k in ("id", "login", "campus", "campus_id", "level", "events", "fetched_at")},
                          {"id": 7, "login": "dev-student", "campus": "Paris", "campus_id": 1, "level": 9.4,
                           "events": 12, "fetched_at": 123.0})
+
+    def test_blackhole_month(self):
+        self.user["cursus_users"][0]["blackholed_at"] = "2027-05-03T09:00:00.000Z"
+        self.assertEqual(self.profile([])["blackhole"], "2027-05")
+        self.user["cursus_users"][0]["blackholed_at"] = None
+        self.assertIsNone(self.profile([])["blackhole"])
+
+    def test_events_count_past_events_of_gcc_kinds_only(self):
+        ev = lambda kind, end: {"kind": kind, "begin_at": end, "end_at": end}
+        now = 1_800_000_000.0                                # 2027-01-15
+        events = [ev("meet_up", "2026-03-01T10:00:00Z"), ev("conference", "2026-05-01T10:00:00Z"),
+                  ev("hackathon", "2026-06-01T10:00:00Z"), ev("meet_up", "2027-02-01T10:00:00Z"),
+                  ev("association", "2026-03-01T10:00:00Z"), {"kind": "meet_up", "begin_at": "2026-03-01T10:00:00Z"},
+                  {"kind": "meet_up"}]
+        self.assertEqual(ft_api.count_events(events, now), 4, "future, uncounted kind and undated are left out")
 
     def test_fixture_payload_gives_the_dev_student(self):
         """tests/fixtures/ft_user.json (a fake /v2/me) maps to exactly tests/fixtures/dev_student.json."""

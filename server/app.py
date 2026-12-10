@@ -245,6 +245,7 @@ class App:
             "login": profile["login"],
             "campus": profile["campus"],
             "level": profile["level"],
+            "blackhole": profile.get("blackhole"),
             "done": profile["done"],
             "in_progress": profile["in_progress"],
             "history": profile["history"],

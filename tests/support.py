@@ -158,8 +158,13 @@ class FakeIntra:
             per_page, page = int(query.get("per_page", 30)), int(query.get("page", 1))
             items = user["projects_users"]
             return self._reply(req, 200, items[(page - 1) * per_page: page * per_page], {"X-Total": len(items)})
-        if parts[4] == "events_users":
-            return self._reply(req, 200, [{}] if self.events else [], {"X-Total": self.events})
+        if parts[4] == "events":       # self.events past meet-ups, plus one future and one uncounted kind
+            items = [{"kind": "meet_up", "begin_at": "2026-01-10T18:00:00.000Z", "end_at": "2026-01-10T20:00:00.000Z"}
+                     for _ in range(self.events)]
+            items += [{"kind": "meet_up", "begin_at": "2099-01-01T18:00:00.000Z", "end_at": "2099-01-01T20:00:00.000Z"},
+                      {"kind": "association", "begin_at": "2026-01-10T18:00:00.000Z", "end_at": "2026-01-10T20:00:00.000Z"}]
+            per_page, page = int(query.get("per_page", 30)), int(query.get("page", 1))
+            return self._reply(req, 200, items[(page - 1) * per_page: page * per_page], {"X-Total": len(items)})
         return self._reply(req, 404, {})
 
 

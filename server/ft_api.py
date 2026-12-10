@@ -2,9 +2,9 @@
 
 - OAuth: the authorize URL, the code exchange (user token, used once then dropped) and the app token
   (client credentials, cached in memory until 60 s before it expires).
-- Reads: /v2/me, /v2/users/:login, its projects_users (paginated) and the events count.
+- Reads: /v2/me, /v2/users/:login, its projects_users and its events (both paginated).
 - One shared rate limiter for every outbound call; HTTP 429 honours Retry-After, at most two retries.
-- Mapping of a 42 user to the profile the app keeps: level, done, in_progress, history, events, campus.
+- Mapping of a 42 user to the profile the app keeps: level, blackhole, done, in_progress, history, events, campus.
 
 The API is announced as reaching end of life: moving to its replacement should only touch this file.
 """
@@ -33,6 +33,9 @@ MAX_RETRY_WAIT = 10.0           # seconds; a longer Retry-After gives up instead
 TOKEN_MARGIN = 60               # refresh the app token this long before it expires
 IN_PROGRESS = {"in_progress", "searching_a_group", "creating_group", "waiting_for_correction", "parent"}
 LOGIN_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,31}$")
+# The event kinds GCC's "Has validated N events" rule counts (read on gcc.42.fr, 2026-12-10).
+EVENT_KINDS = frozenset({"piscine", "meet_up", "conference", "exam", "challenge", "hackathon", "other", "pedago",
+                         "event", "rush", "workshop", "partnership", "speed_working", "meet"})
 
 
 class FtError(Exception):
@@ -155,6 +158,17 @@ def is_eligible(user, now):
     return end is None or end > now or bool(user.get("alumni?") or entry.get("alumni?"))
 
 
+def count_events(events, now):
+    """Events of a kind GCC counts that have already ended. 42's API lists every event the student registered
+    for; it has no attendance field, so a registration for a past event counts."""
+    n = 0
+    for ev in events:
+        end = _when(ev.get("end_at")) or _when(ev.get("begin_at"))
+        if ev.get("kind") in EVENT_KINDS and end is not None and end <= now:
+            n += 1
+    return n
+
+
 def _campus(user):
     campuses = user.get("campus") or []
     primary = next((c.get("campus_id") for c in user.get("campus_users") or [] if c.get("is_primary")), None)
@@ -223,6 +237,7 @@ def build_profile(user, projects_users, events, catalog, now):
         "campus": campus,
         "campus_id": campus_id,
         "level": round(float(entry.get("level") or 0), 2),
+        "blackhole": (entry.get("blackholed_at") or "")[:7] or None,
         "done": done,
         "in_progress": sorted(in_progress),
         "history": history,
@@ -340,11 +355,10 @@ class FtClient:
     def user(self, login):
         return self._get(f"/v2/users/{_login_path(login)}")[1]
 
-    def projects_users(self, login):
+    def _paged(self, login, what):
         items, page, pages = [], 1, 1
         while page <= min(pages, MAX_PAGES):
-            headers, payload = self._get(f"/v2/users/{_login_path(login)}/projects_users"
-                                         f"?per_page={PER_PAGE}&page={page}")
+            headers, payload = self._get(f"/v2/users/{_login_path(login)}/{what}?per_page={PER_PAGE}&page={page}")
             batch = payload if isinstance(payload, list) else []
             items.extend(batch)
             total = _int_header(headers, "X-Total")
@@ -352,10 +366,12 @@ class FtClient:
             page += 1
         return items
 
-    def events_count(self, login):
-        headers, payload = self._get(f"/v2/users/{_login_path(login)}/events_users?per_page=1")
-        total = _int_header(headers, "X-Total")
-        return total if total is not None else len(payload or [])
+    def projects_users(self, login):
+        return self._paged(login, "projects_users")
+
+    def events_count(self, login, now=None):
+        """Past events of a kind GCC counts (see count_events)."""
+        return count_events(self._paged(login, "events"), time.time() if now is None else now)
 
     def load_profile(self, user, now):
         """Full profile of a user payload from /v2/me or /v2/users/:login (app token for the extra reads).
@@ -365,7 +381,7 @@ class FtClient:
         projects = user.get("projects_users")
         if projects is None or any(_needs_teams(pu) for pu in projects):
             projects = self.projects_users(user["login"])
-        return build_profile(user, projects, self.events_count(user["login"]), self._catalog, now)
+        return build_profile(user, projects, self.events_count(user["login"], now), self._catalog, now)
 
 
 def _login_path(login):

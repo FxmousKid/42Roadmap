@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 log = logging.getLogger(__name__)
 
 # Version of the privacy page; every consent row records it.
-POLICY_VERSION = "2026-12-07"
+POLICY_VERSION = "2026-12-10"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_URL = "https://github.com/FxmousKid/42Roadmap"

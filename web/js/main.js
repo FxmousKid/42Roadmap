@@ -26,7 +26,7 @@ const app = {
   /** Start level, start month and events: the student's overrides, else what 42 says today. */
   eff() {
     const {S, me} = app;
-    return {startLevel: S.startLevel ?? (Number(me.level) || 0), startMonth: S.startMonth ?? currentMonth(), events: S.events ?? (Number(me.events) || 0)};
+    return {startLevel: Number(me.level) || 0, startMonth: S.startMonth ?? currentMonth(), events: S.events ?? (Number(me.events) || 0)};
   },
   ctx() {
     const e = app.eff();

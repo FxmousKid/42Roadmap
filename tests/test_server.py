@@ -11,7 +11,7 @@ CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src '
 STATE = {"v": 3, "rncp": "37", "hoursPerWeek": 10, "deadline": "2028-06", "pace_factor": 1.0,
          "rows": [{"slug": "42cursus-ft_ssl_md5", "mark": 125, "bonus": False, "hours": 70, "submitBy": None},
                   {"slug": "42cursus-malloc", "mark": 100, "bonus": True, "hours": 80, "submitBy": "2027-03"}]}
-ME_KEYS = {"login", "campus", "level", "done", "in_progress", "history", "events", "fetched_at", "stale", "consents",
+ME_KEYS = {"login", "campus", "level", "blackhole", "done", "in_progress", "history", "events", "fetched_at", "stale", "consents",
            "first_visit", "is_admin", "dev"}
 
 
@@ -291,7 +291,7 @@ class MeTest(ServerCase):
         self.h.intra.requests.clear()
         self.h.clock.advance(config.FRESH_FOR + 1)
         self.signed_in()
-        self.assertIn("/v2/users/dev-student/events_users", self.h.intra.paths(), "stale copy: re-read")
+        self.assertIn("/v2/users/dev-student/events", self.h.intra.paths(), "stale copy: re-read")
         self.assertFalse(self.b.get("/api/me").json["stale"])
 
     def test_tokens_are_never_stored(self):

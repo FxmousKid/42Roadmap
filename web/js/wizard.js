@@ -6,7 +6,7 @@
 
 import {api} from "./api.js";
 import {standing} from "./coverage.js";
-import {$, YM, esc, fmt, SHORT, colOf, setHTML} from "./util.js";
+import {$, YM, esc, fmt, SHORT, colOf, setHTML, currentMonth} from "./util.js";
 
 let app = null, finish = null;
 const st = {step: 1, rncp: null, targetTouched: false};
@@ -98,6 +98,8 @@ export function runWizard(a) {
   $("wzHours").value = 10;
   $("wzPace").value = 1;
   $("wzEvents").value = app.me.events;
+  const bh = app.me.blackhole;                 // 42's blackhole month, as the default deadline
+  $("wzDeadline").value = YM.test(bh || "") && bh >= currentMonth() ? bh : "";
   show(1);
   return new Promise(resolve => { finish = resolve; });
 }

@@ -77,7 +77,6 @@ function renderCoverage(app) {
 function syncInputs(app) {
   const {S} = app, e = app.eff(), act = document.activeElement;
   const set = (id, v) => { const el = $(id); if (el !== act) el.value = v ?? ""; };
-  set("startLevel", e.startLevel);
   set("startMonth", e.startMonth);
   set("hoursWeek", S.hoursPerWeek);
   set("hoursRange", S.hoursPerWeek);
@@ -115,9 +114,6 @@ export function initSummary(app) {
     const t = e.target, S = app.S, v = t.value, done = e.type === "change";
     const n = parseFloat(v);
     switch (t.id) {
-      case "startLevel":
-        if (v !== "" && isFinite(+v)) S.startLevel = +v; else if (done) S.startLevel = null; else return;
-        break;
       case "startMonth":
         if (YM.test(v)) S.startMonth = v; else if (done) S.startMonth = null; else return;
         break;

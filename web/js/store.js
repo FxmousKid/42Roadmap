@@ -12,11 +12,11 @@ const planKey = login => `42roadmap:plan:${login}`;
 const planPath = name => `/api/plans/${encodeURIComponent(name)}`;
 
 // ---------- the plan state ----------
-// {v: 4, rncp, target, hoursPerWeek, paceFactor, deadline, startLevel, startMonth, events,
+// {v: 4, rncp, target, hoursPerWeek, paceFactor, deadline, startMonth, events,
 //  rows: [{slug, mark, bonus, hours, submitBy}]}
-// deadline and submitBy are "YYYY-MM" or null. startLevel, startMonth and events are the student's own
-// overrides; null means "today, as 42 says" (level and events from /api/me, the current month). So a stored
-// plan holds no 42 data unless the student typed it in.
+// deadline and submitBy are "YYYY-MM" or null. startMonth and events are the student's own overrides; null
+// means "today, as 42 says" (events from /api/me, the current month). The level always comes from 42, and a
+// startLevel in an older plan is ignored. So a stored plan holds no 42 data unless the student typed it in.
 
 let lastId = 0;
 const rowId = () => "r" + (++lastId);
@@ -32,7 +32,7 @@ export function newRow(project, prevMark, paceFactor) {
 export function emptyState(rules, rncp) {
   const id = rules.titles[rncp] ? String(rncp) : rules.order[0];
   return {v: 4, rncp: id, target: rules.titles[id].level, hoursPerWeek: 10, paceFactor: 1, deadline: null,
-    startLevel: null, startMonth: null, events: null, rows: []};
+    startMonth: null, events: null, rows: []};
 }
 
 const num = (v, d) => (typeof v === "number" || (typeof v === "string" && v !== "")) && isFinite(+v) ? +v : d;
@@ -57,7 +57,6 @@ export function normalize(o, {rules, bySlug, done, base}) {
     hoursPerWeek: Math.max(0.5, num(o.hoursPerWeek, base.hoursPerWeek)),
     paceFactor,
     deadline: YM.test(o.deadline || "") ? o.deadline : null,
-    startLevel: override(o.startLevel, v => num(v, null)),
     startMonth: override(o.startMonth, v => YM.test(v) ? v : null),
     events: override(o.events, v => { const n = num(v, null); return n == null ? null : Math.max(0, Math.round(n)); }),
     rows: o.rows.filter(r => r && bySlug[r.slug] && !maxed(r.slug)).map(r => ({
@@ -72,7 +71,7 @@ export function normalize(o, {rules, bySlug, done, base}) {
 export function stored(S) {
   return {
     v: 4, rncp: S.rncp, target: S.target, hoursPerWeek: S.hoursPerWeek, paceFactor: S.paceFactor, deadline: S.deadline,
-    startLevel: S.startLevel, startMonth: S.startMonth, events: S.events,
+    startMonth: S.startMonth, events: S.events,
     rows: S.rows.map(r => ({slug: r.slug, mark: r.mark, bonus: r.bonus, hours: r.hours, submitBy: r.submitBy})),
   };
 }

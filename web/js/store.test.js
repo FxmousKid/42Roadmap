@@ -21,7 +21,7 @@ const strip = S => S.rows.map(({id, ...r}) => r);
 
 test("a new plan is empty, on the first title, following 42 for level, month and events", () => {
   assert.deepEqual(base, {v: 4, rncp: "37", target: 21, hoursPerWeek: 10, paceFactor: 1, deadline: null,
-    startLevel: null, startMonth: null, events: null, rows: []});
+    startMonth: null, events: null, rows: []});
   assert.equal(emptyState(rules, "14").target, 17);
   assert.equal(emptyState(rules, "99").rncp, "37");
 });
@@ -46,7 +46,7 @@ test("a plan exported by the first version (format v3) imports", () => {
   assert.equal(S.paceFactor, 1);
   assert.equal(S.deadline, "2027-11");
   // the start level, month and events described the export day: today's 42 data replaces them
-  assert.equal(S.startLevel, null);
+  assert.equal(S.startLevel, undefined);
   assert.equal(S.startMonth, null);
   assert.equal(S.events, null);
   assert.deepEqual(strip(S), [
@@ -60,7 +60,7 @@ test("a plan exported by the first version (format v3) imports", () => {
 test("a v4 plan keeps the student's own overrides and an empty deadline", () => {
   const S = normalize({v: 4, rncp: "37", target: 21, hoursPerWeek: 0.1, paceFactor: 0.5, deadline: null,
     startLevel: 7.5, startMonth: "2027-02", events: 3.4, rows: [{slug: "alpha", mark: 110}]}, opts);
-  assert.equal(S.startLevel, 7.5);
+  assert.equal(S.startLevel, undefined, "the level always comes from 42");
   assert.equal(S.startMonth, "2027-02");
   assert.equal(S.events, 3);
   assert.equal(S.deadline, null);
@@ -85,7 +85,7 @@ test("bad input falls back to the defaults", () => {
 test("stored() drops row ids and keeps the shape", () => {
   const S = normalize({v: 4, rows: [{slug: "alpha", mark: 100, bonus: true, hours: 3, submitBy: "2027-01"}]}, opts);
   assert.deepEqual(stored(S), {v: 4, rncp: "37", target: 21, hoursPerWeek: 10, paceFactor: 1, deadline: null,
-    startLevel: null, startMonth: null, events: null, rows: [{slug: "alpha", mark: 100, bonus: true, hours: 3, submitBy: "2027-01"}]});
+    startMonth: null, events: null, rows: [{slug: "alpha", mark: 100, bonus: true, hours: 3, submitBy: "2027-01"}]});
 });
 
 test("a new row: 100, or 125 for a resubmission or a Security project, and the paced default hours", () => {
